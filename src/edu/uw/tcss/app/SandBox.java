@@ -1,30 +1,52 @@
 package edu.uw.tcss.app;
 
 import edu.uw.tcss.model.TetrisGame;
+import view.TetrisGui;
 
-public class SandBox {
+import java.awt.*;
+import java.util.logging.Logger;
 
-    public static void main(final String[] theArgs) {
-        TetrisGame game = new TetrisGame();
-        game.newGame();
-        System.out.println(game);
 
-        game.step();
-        System.out.println(game);
-        game.step();
-        System.out.println(game);
-        game.step();
-        System.out.println(game);
-        game.rotateCW();
-        System.out.println(game);
-        game.rotateCW();
-        System.out.println(game);
-        game.rotateCW();
-        System.out.println(game);
-        game.rotateCW();
-        System.out.println(game);
-        game.drop();
-        System.out.println(game);
+/**
+ * A controlled environment to run the tetris game.
+ * @author Chris Chun, Marc, Anthony
+ * @version 1.1
+ */
+public final class SandBox {
+
+    /**
+     * Logger for the test class.
+     */
+    static final Logger LOGGER =
+            Logger.getLogger(SandBox.class.getName());
+
+    private SandBox() {
+        super();
+    }
+
+
+    static void main(final String[] theArgs) {
+
+        EventQueue.invokeLater(TetrisGui::startGame);
+//        final TetrisGame game = new TetrisGame();
+//        game.newGame();
+//        LOGGER.info(game.toString());
+//        game.step();
+//        LOGGER.info(game.toString());
+//        game.step();
+//        LOGGER.info(game.toString());
+//        game.step();
+//        LOGGER.info(game.toString());
+//        game.rotateCW();
+//        LOGGER.info(game.toString());
+//        game.rotateCW();
+//        LOGGER.info(game.toString());
+//        game.rotateCW();
+//        LOGGER.info(game.toString());
+//        game.rotateCW();
+//        LOGGER.info(game.toString());
+//        game.drop();
+//        LOGGER.info(game.toString());
 
     }
 
