@@ -1,30 +1,46 @@
 package edu.uw.tcss.app;
 
+
+//import java.awt.EventQueue;
+import static view.GlobalConst.LOGGER;
+
 import edu.uw.tcss.model.TetrisGame;
+//import view.TetrisGui;
 
-public class SandBox {
+/**
+ * A controlled environment to run the tetris game.
+ * @author Chris Chun, Marc, Anthony
+ * @version 1.1
+ */
+public final class SandBox {
 
-    public static void main(final String[] theArgs) {
-        TetrisGame game = new TetrisGame();
+    private SandBox() {
+        super();
+    }
+
+    static void main(final String[] theArgs) {
+
+//        EventQueue.invokeLater(TetrisGui::startGame);
+
+        final TetrisGame game = new TetrisGame();
         game.newGame();
-        System.out.println(game);
-
+        LOGGER.info(game.toString());
         game.step();
-        System.out.println(game);
+        LOGGER.info(game.toString());
         game.step();
-        System.out.println(game);
+        LOGGER.info(game.toString());
         game.step();
-        System.out.println(game);
+        LOGGER.info(game.toString());
         game.rotateCW();
-        System.out.println(game);
+        LOGGER.info(game.toString());
         game.rotateCW();
-        System.out.println(game);
+        LOGGER.info(game.toString());
         game.rotateCW();
-        System.out.println(game);
+        LOGGER.info(game.toString());
         game.rotateCW();
-        System.out.println(game);
+        LOGGER.info(game.toString());
         game.drop();
-        System.out.println(game);
+        LOGGER.info(game.toString());
 
     }
 
