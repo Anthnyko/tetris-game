@@ -1,18 +1,24 @@
 package view;
 
-import edu.uw.tcss.model.GameControls;
+//Global Game Constants
+import static view.GlobalConst.LOGGER;
+
+import edu.uw.tcss.model.GameEvent;
 import edu.uw.tcss.model.PropertyChangeEnabledGameControls;
 import edu.uw.tcss.model.TetrisGame;
-
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.Toolkit;
+import java.beans.PropertyChangeEvent;
+import java.io.Serial;
+import java.util.Arrays;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
-import java.awt.*;
-import java.io.Serial;
+import javax.swing.Timer;
 
 /**
- * Graphical user interface for the sketch pad application. Holds and manages
+ * Graphical user interface for the tetris game. Holds and manages
  * all the subcomponents.
- *
  * @author Chris Chun , ...
  * @author ...
  * @version Winter 2025
@@ -29,27 +35,17 @@ public class TetrisGui extends JPanel {
     /** The Dimension of the screen. */
     private static final Dimension SCREEN_SIZE = KIT.getScreenSize();
 
-    /**
-     * Instance of the tetris game.
-     */
-//    private final TetrisGame myGame;
 
     /**
      * The Board Component of the Tetris Game.
      */
     private final TetrisBoardComponent myBoardComponent;
 
-    /**
-     * The Next Piece Display Component.
-     * Displays what the next piece is to the player.
-     */
-    private final  NextPieceComponent myNextPieceComponent;
 
     /**
-     * The Score Component of the GUI layout.
-     * Displays what the score is to the player.
+     * Side Panel that houses the Score and NextPiece Components.
      */
-    private final ScoreComponent myScoreComponent;
+    private final SidePanelComponent mySidePanel;
 
     /**
      *
@@ -64,9 +60,8 @@ public class TetrisGui extends JPanel {
     public TetrisGui(final PropertyChangeEnabledGameControls theGameControls) {
         super(new BorderLayout());
         myBoardComponent = new TetrisBoardComponent(theGameControls);
-        myNextPieceComponent = new NextPieceComponent(theGameControls);
-        myScoreComponent = new ScoreComponent(theGameControls);
-        addLayoutComponents();
+        mySidePanel = new  SidePanelComponent(theGameControls);
+        setupLayout();
     }
 
     /**
@@ -82,13 +77,22 @@ public class TetrisGui extends JPanel {
         final JFrame frame = new JFrame("Sketch to your heart's delight");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        //The Model
-        final PropertyChangeEnabledGameControls gameControls = new TetrisGame();
+        final TetrisGame game = new TetrisGame();
 
+        // Listen for game events
+        game.addPropertyChangeListener(evt -> {
+            if (evt.getNewValue() instanceof final GameEvent event) {
+                LOGGER.info("Event: " + event.getClass().getSimpleName());
+            }
+        });
+        game.newGame();
 
-        final TetrisGui sketchPad = new TetrisGui(gameControls);
+        final Timer timer = new Timer(1000, e -> game.step());
 
-        frame.setContentPane(sketchPad);
+        final TetrisGui tetrisGui = new TetrisGui(game);
+        timer.start();
+
+        frame.setContentPane(tetrisGui);
 
         // position the frame in the center of the screen
         frame.pack();
@@ -98,19 +102,43 @@ public class TetrisGui extends JPanel {
         frame.setVisible(true);
     }
 
+    /**
+     * Print change events as they occur in the game.
+     * @param theEvt Change events that occur in the game.
+     */
+    private void printEventChanges(final PropertyChangeEvent theEvt) {
+        if (theEvt.getNewValue() instanceof final GameEvent event) {
+            switch (event) {
+                case final GameEvent.GameStateChanged e ->
+                    LOGGER.info("State: " + e.newState());
 
-    private void addLayoutComponents() {
+                case final GameEvent.CurrentPieceChanged e ->
+                    LOGGER.info("Piece at: "
+                                + Arrays.toString(e.piece().location()));
 
-        add(myBoardComponent, BorderLayout.WEST);
-        add(myNextPieceComponent, BorderLayout.EAST);
-        add(myScoreComponent, BorderLayout.EAST);
+                case final GameEvent.RowsCleared e ->
+                    LOGGER.info("Cleared " + e.count() + " rows!");
+
+                default -> { }
+            }
+        }
 
     }
 
+    /**
+     * Add Listeners to subcomponents here.
+     * Allow printEventChanges to subscribe to event changes.
+     */
     private void addListeners() {
-        // enable property change listeners for canvas
         myGameControls.addPropertyChangeListener(myBoardComponent);
-        // enable property change listeners for toolbar
-        myGameControls.addPropertyChangeListener(myNextPieceComponent);
+        myGameControls.addPropertyChangeListener(this::printEventChanges);
+    }
+
+    /**
+     * Set up the layout for this component.
+     */
+    private void setupLayout() {
+        add(myBoardComponent, BorderLayout.WEST);
+        add(mySidePanel, BorderLayout.EAST);
     }
 }
