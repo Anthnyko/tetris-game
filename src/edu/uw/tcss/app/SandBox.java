@@ -1,11 +1,11 @@
 package edu.uw.tcss.app;
 
+
+//import java.awt.EventQueue;
+import static view.GlobalConst.LOGGER;
+
 import edu.uw.tcss.model.TetrisGame;
-import view.TetrisGui;
-
-import java.awt.*;
-import java.util.logging.Logger;
-
+//import view.TetrisGui;
 
 /**
  * A controlled environment to run the tetris game.
@@ -14,39 +14,33 @@ import java.util.logging.Logger;
  */
 public final class SandBox {
 
-    /**
-     * Logger for the test class.
-     */
-    static final Logger LOGGER =
-            Logger.getLogger(SandBox.class.getName());
-
     private SandBox() {
         super();
     }
 
-
     static void main(final String[] theArgs) {
 
-        EventQueue.invokeLater(TetrisGui::startGame);
-//        final TetrisGame game = new TetrisGame();
-//        game.newGame();
-//        LOGGER.info(game.toString());
-//        game.step();
-//        LOGGER.info(game.toString());
-//        game.step();
-//        LOGGER.info(game.toString());
-//        game.step();
-//        LOGGER.info(game.toString());
-//        game.rotateCW();
-//        LOGGER.info(game.toString());
-//        game.rotateCW();
-//        LOGGER.info(game.toString());
-//        game.rotateCW();
-//        LOGGER.info(game.toString());
-//        game.rotateCW();
-//        LOGGER.info(game.toString());
-//        game.drop();
-//        LOGGER.info(game.toString());
+//        EventQueue.invokeLater(TetrisGui::startGame);
+
+        final TetrisGame game = new TetrisGame();
+        game.newGame();
+        LOGGER.info(game.toString());
+        game.step();
+        LOGGER.info(game.toString());
+        game.step();
+        LOGGER.info(game.toString());
+        game.step();
+        LOGGER.info(game.toString());
+        game.rotateCW();
+        LOGGER.info(game.toString());
+        game.rotateCW();
+        LOGGER.info(game.toString());
+        game.rotateCW();
+        LOGGER.info(game.toString());
+        game.rotateCW();
+        LOGGER.info(game.toString());
+        game.drop();
+        LOGGER.info(game.toString());
 
     }
 

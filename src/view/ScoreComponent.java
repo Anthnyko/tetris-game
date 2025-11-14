@@ -1,17 +1,24 @@
 package view;
 
-import edu.uw.tcss.model.GameControls;
 import edu.uw.tcss.model.PropertyChangeEnabledGameControls;
-import javax.swing.JPanel;
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Dimension;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+import javax.swing.JPanel;
+import style.TetrisSizes;
 
-/**
+/**<p>This tetris component is in charge of displaying the score to the player.</p>
  * @author Chris Chun
  * @version 1.1
  */
-public class ScoreComponent extends JPanel implements PropertyChangeListener {
+public class ScoreComponent extends JPanel
+        implements PropertyChangeListener {
+
+    /**
+     * Dimensions of tetris board.
+     */
+    private final Dimension mySize = TetrisSizes.SCORE_DISP_SIZE;
 
 
     /**
@@ -26,12 +33,18 @@ public class ScoreComponent extends JPanel implements PropertyChangeListener {
     public ScoreComponent(final PropertyChangeEnabledGameControls theControls) {
         super();
         myGameControls = theControls;
-
+        setupLayout();
     }
 
 
     @Override
-    public void propertyChange(PropertyChangeEvent evt) {
+    public void propertyChange(final PropertyChangeEvent theEvent) {
 
+    }
+
+    private void setupLayout() {
+        // Set up the score component layout here ...
+        setPreferredSize(mySize);
+        setBackground(Color.PINK);
     }
 }
