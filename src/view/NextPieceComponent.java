@@ -87,7 +87,7 @@ public class NextPieceComponent extends JPanel
 
     /** Draws the piece blocks with outlines. */
     private void drawPiece(final Graphics2D theG2d, final GameControls.IndividualPiece thePiece) {
-        final int blockSize = Math.min(getWidth(), getHeight()) / 6;
+        final int blockSize = Math.min(getWidth(), getHeight()) / 7;
 
 
         final int[] bounds = computeBounds(myPiece.location());
