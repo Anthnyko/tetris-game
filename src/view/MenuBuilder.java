@@ -1,0 +1,64 @@
+package view;
+
+import java.awt.event.WindowEvent;
+import javax.swing.JFrame;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
+
+/**
+ * A utility class for constructing the menu bar used in the Tetris GUI.
+ * This class provides static helper methods to build menus and menu items
+ * for the application's main window.
+ *
+ * @author Anthony Co
+ * @version v1.0
+ */
+public final class MenuBuilder {
+    private MenuBuilder() {
+        super();
+    }
+
+    /**
+     * Creates and returns the main menu bar for the application.
+     *
+     * @param theFrame the JFrame to attach dialogs and actions to
+     * @return a fully constructed JMenuBar with all menus and items
+     */
+    public static JMenuBar createMenuBar(final JFrame theFrame) {
+        final JMenuBar menuBar = new JMenuBar();
+        menuBar.add(createFileMenu(theFrame));
+        return menuBar;
+    }
+
+    private static JMenu createFileMenu(final JFrame theFrame) {
+        final JMenu fileMenu = new JMenu("File");
+        fileMenu.add(createAboutItem(theFrame));
+        fileMenu.add(createNewGameItem(theFrame));
+        fileMenu.add(createExitItem(theFrame));
+        return fileMenu;
+    }
+
+    private static JMenuItem createNewGameItem(final JFrame theFrame) {
+        final JMenuItem newGameItem = new JMenuItem("New Game");
+        newGameItem.addActionListener(e ->
+                JOptionPane.showMessageDialog(theFrame, "A New Game is Starting!"));
+        return newGameItem;
+    }
+
+    private static JMenuItem createExitItem(final JFrame theFrame) {
+        final JMenuItem exitItem = new JMenuItem("Exit");
+        exitItem.addActionListener(e ->
+            theFrame.dispatchEvent(new WindowEvent(theFrame, WindowEvent.WINDOW_CLOSING)));
+        return exitItem;
+    }
+
+    private static JMenuItem createAboutItem(final JFrame theFrame) {
+        final JMenuItem aboutItem = new JMenuItem("About");
+        aboutItem.addActionListener(e ->
+            JOptionPane.showMessageDialog(theFrame,
+                    "Group Members:\n- Anthony\n\nUW Tacoma Tetris Project Sprint 1"));
+        return aboutItem;
+    }
+}
