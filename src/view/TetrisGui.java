@@ -50,7 +50,8 @@ public class TetrisGui extends JPanel {
     /**
      *
      */
-    private PropertyChangeEnabledGameControls myGameControls;
+    private final PropertyChangeEnabledGameControls myGame;
+
 
     /**
      * Container Class that houses all the subcomponents of
@@ -60,9 +61,11 @@ public class TetrisGui extends JPanel {
      */
     public TetrisGui(final PropertyChangeEnabledGameControls theGameControls) {
         super(new BorderLayout());
+        myGame = theGameControls;
         myBoardComponent = new TetrisBoardComponent(theGameControls);
         mySidePanel = new  SidePanelComponent(theGameControls);
         setupLayout();
+        addListeners();
     }
 
     /**
@@ -76,17 +79,19 @@ public class TetrisGui extends JPanel {
      */
     public static void startGame() {
         final JFrame frame = new JFrame("Group 4 Tetris Game");
+        // exit application on close
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        // don't allow resize
+        frame.setResizable(false);
+
+        // attach the menu
         frame.setJMenuBar(MenuBuilder.createMenuBar(frame));
+
         final TetrisGame game = new TetrisGame();
 
-        // Listen for game events
-        game.addPropertyChangeListener(evt -> {
-            if (evt.getNewValue() instanceof final GameEvent event) {
-                LOGGER.info("Event: " + event.getClass().getSimpleName());
-            }
-        });
         game.newGame();
+
 
         final Timer timer = new Timer(1000, e -> game.step());
 
@@ -131,8 +136,7 @@ public class TetrisGui extends JPanel {
      * Allow printEventChanges to subscribe to event changes.
      */
     private void addListeners() {
-        myGameControls.addPropertyChangeListener(myBoardComponent);
-        myGameControls.addPropertyChangeListener(this::printEventChanges);
+        myGame.addPropertyChangeListener(myBoardComponent);
     }
 
     /**
