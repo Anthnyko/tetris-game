@@ -76,16 +76,23 @@ public class TetrisGui extends JPanel {
      */
     public static void startGame() {
         final JFrame frame = new JFrame("Group 4 Tetris Game");
+        // exit application on close
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        // don't allow resize
+        frame.setResizable(false);
+
+        // attach the menu
         frame.setJMenuBar(MenuBuilder.createMenuBar(frame));
+
         final TetrisGame game = new TetrisGame();
 
         // Listen for game events
-        game.addPropertyChangeListener(evt -> {
-            if (evt.getNewValue() instanceof final GameEvent event) {
-                LOGGER.info("Event: " + event.getClass().getSimpleName());
-            }
-        });
+//        game.addPropertyChangeListener(evt -> {
+//            if (evt.getNewValue() instanceof final GameEvent event) {
+//                LOGGER.info("Event: " + event.getClass().getSimpleName());
+//            }
+//        });
         game.newGame();
 
         final Timer timer = new Timer(1000, e -> game.step());
@@ -132,7 +139,7 @@ public class TetrisGui extends JPanel {
      */
     private void addListeners() {
         myGameControls.addPropertyChangeListener(myBoardComponent);
-        myGameControls.addPropertyChangeListener(this::printEventChanges);
+//        myGameControls.addPropertyChangeListener(this::printEventChanges);
     }
 
     /**

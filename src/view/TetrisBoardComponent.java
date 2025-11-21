@@ -1,14 +1,19 @@
 package view;
 
+import edu.uw.tcss.model.GameControls;
 import edu.uw.tcss.model.PropertyChangeEnabledGameControls;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import javax.swing.JPanel;
 import style.TetrisSizes;
+import util.Util;
 
 /**
  * The Tetris Game board.
@@ -42,12 +47,38 @@ public class TetrisBoardComponent extends JPanel
 
     private void setupLayout() {
         setPreferredSize(SIZE);
-        setBackground(Color.CYAN);
+        setBackground(Color.PINK);
+        repaint();
     }
 
     @Override
     public void propertyChange(final PropertyChangeEvent theEvent) {
 
+    }
+
+    @Override
+    public void paintComponent(final Graphics theGraphics) {
+        super.paintComponent(theGraphics);
+        final Graphics2D g2d = (Graphics2D) theGraphics;
+
+        // for better graphics display
+        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+        // a collection of tetris pieces to render for sprint1
+        final GameControls.IndividualPiece[] pieces = Sprint1.pieces();
+
+        // a collection of frozen blocks to render for sprint 1;
+        final GameControls.FrozenBlocks frozenBlocks = Sprint1.frozenBlocks();
+
+        final int boardWidth = getWidth();
+        final int boardHeight = getHeight();
+
+        // draw the pieces
+        for (final GameControls.IndividualPiece block : pieces) {
+            Util.drawPiece(g2d, block, boardWidth, boardHeight);
+        }
+        // draw the frozen pieces.
+        Util.drawFrozenBlocks(g2d, frozenBlocks, boardWidth, boardHeight);
     }
 
     /**
