@@ -58,7 +58,13 @@ public final class MenuBuilder {
         final JMenuItem aboutItem = new JMenuItem("About");
         aboutItem.addActionListener(e ->
             JOptionPane.showMessageDialog(theFrame,
-                    "Group Members:\n- Anthony\n\nUW Tacoma Tetris Project Sprint 1"));
+                    """
+                            Group Members:
+                            - Anthony
+                            - Chris
+                            - Luke
+                            - Marc
+                            UW Tacoma Tetris Project Sprint 1"""));
         return aboutItem;
     }
 }
