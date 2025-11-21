@@ -51,6 +51,7 @@ public class TetrisGui extends JPanel {
      *
      */
     private PropertyChangeEnabledGameControls myGameControls;
+
     /**
      * Container Class that houses all the subcomponents of
      * the tetris game: The Tetris Board, The Score Display, The Next Piece Display.
@@ -74,9 +75,9 @@ public class TetrisGui extends JPanel {
      *      controller and view.
      */
     public static void startGame() {
-        final JFrame frame = new JFrame("Sketch to your heart's delight");
+        final JFrame frame = new JFrame("Group 4 Tetris Game");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-
+        frame.setJMenuBar(MenuBuilder.createMenuBar(frame));
         final TetrisGame game = new TetrisGame();
 
         // Listen for game events

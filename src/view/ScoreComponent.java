@@ -45,6 +45,6 @@ public class ScoreComponent extends JPanel
     private void setupLayout() {
         // Set up the score component layout here ...
         setPreferredSize(mySize);
-        setBackground(Color.PINK);
+        setBackground(Color.GREEN);
     }
 }
