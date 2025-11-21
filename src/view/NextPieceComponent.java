@@ -10,7 +10,6 @@ import java.awt.RenderingHints;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import javax.swing.JPanel;
-import style.TetrisColors;
 import style.TetrisSizes;
 
 /**
@@ -72,29 +71,30 @@ public class NextPieceComponent extends JPanel
     }
 
     /** Computes the bounds of the tetris piece. */
-    private int[] computeBounds(final GameControls.Point[] thePoints) {
+    private Bounds computeBounds(final GameControls.Point[] thePoints) {
         int minX = Integer.MAX_VALUE;
         int maxX = Integer.MIN_VALUE;
         int minY = Integer.MAX_VALUE;
         int maxY = Integer.MIN_VALUE;
+
         for (final GameControls.Point p : myPiece.location()) {
             minX = Math.min(minX, p.x());
             maxX = Math.max(maxX, p.x());
             minY = Math.min(minY, p.y());
             maxY = Math.max(maxY, p.y());
         }
-        return new int[] {minX, maxX, minY, maxY};
+        return new Bounds(minX, maxX, minY, maxY);
     }
 
     /** Draws the piece blocks with outlines. */
     private void drawPiece(final Graphics2D theG2d, final GameControls.IndividualPiece thePiece) {
-        final int blockSize = Math.min(getWidth(), getHeight()) / 6;
+        final int blockSize = Math.min(getWidth(), getHeight()) / 7;
 
-        final int[] bounds = computeBounds(myPiece.location());
-        final int minX = bounds[0];
-        final int maxX = bounds[1];
-        final int minY = bounds[2];
-        final int maxY = bounds[3];
+        final Bounds bounds = computeBounds(myPiece.location());
+        final int minX = bounds.minX;
+        final int maxX = bounds.maxX;
+        final int minY = bounds.minY;
+        final int maxY = bounds.maxY;
 
         final int startX = (getWidth() - (maxX - minX + 1) * blockSize) / 2;
         final int startY = (getHeight() - (maxY - minY + 1) * blockSize) / 2;
@@ -111,8 +111,6 @@ public class NextPieceComponent extends JPanel
         }
     }
 
-
-
     /**
      * Set up this components' layout.
      */
@@ -121,4 +119,6 @@ public class NextPieceComponent extends JPanel
         setBackground(Color.BLUE);
 
     }
+
+    private record Bounds(int minX, int maxX, int minY, int maxY) { }
 }

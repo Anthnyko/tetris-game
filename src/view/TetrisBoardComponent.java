@@ -1,6 +1,9 @@
 package view;
 
+import static view.GlobalConst.LOGGER;
+
 import edu.uw.tcss.model.GameControls;
+import edu.uw.tcss.model.GameEvent;
 import edu.uw.tcss.model.PropertyChangeEnabledGameControls;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -11,6 +14,7 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+import java.util.Arrays;
 import javax.swing.JPanel;
 import style.TetrisSizes;
 import util.Util;
@@ -34,6 +38,11 @@ public class TetrisBoardComponent extends JPanel
     private final PropertyChangeEnabledGameControls myGame;
 
     /**
+     * Current Tetris Piece
+     */
+    private GameControls.IndividualPiece myPiece;
+
+    /**
      *
      * @param theControls interface for updating game state.
      */
@@ -53,7 +62,21 @@ public class TetrisBoardComponent extends JPanel
 
     @Override
     public void propertyChange(final PropertyChangeEvent theEvent) {
+        if (theEvent.getNewValue() instanceof final GameEvent event) {
+            switch (event) {
+                case final GameEvent.GameStateChanged e ->
+                    LOGGER.info("State: " + e.newState());
 
+                case final GameEvent.CurrentPieceChanged e ->
+                    LOGGER.info("Piece at: "
+                                +  Arrays.toString(e.piece().location()));
+
+                case final GameEvent.RowsCleared e ->
+                    LOGGER.info("Cleared " + e.count() + " rows!");
+
+                default -> { }
+            }
+        }
     }
 
     @Override
@@ -88,6 +111,7 @@ public class TetrisBoardComponent extends JPanel
         addKeyListener(new MyKeyAdapter());
     }
 
+
     /**
      * Helper Class to define behavior for each key event.
      */
@@ -104,7 +128,6 @@ public class TetrisBoardComponent extends JPanel
                 case KeyEvent.VK_P -> myGame.togglePause();
                 default -> { }
             }
-            repaint();  // Update display after any action
         }
     }
 }
