@@ -10,6 +10,7 @@ import java.awt.RenderingHints;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import javax.swing.JPanel;
+import style.TetrisColors;
 import style.TetrisSizes;
 
 /**
@@ -88,7 +89,6 @@ public class NextPieceComponent extends JPanel
     /** Draws the piece blocks with outlines. */
     private void drawPiece(final Graphics2D theG2d, final GameControls.IndividualPiece thePiece) {
         final int blockSize = Math.min(getWidth(), getHeight()) / 6;
-
 
         final int[] bounds = computeBounds(myPiece.location());
         final int minX = bounds[0];
