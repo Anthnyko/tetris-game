@@ -32,12 +32,12 @@ public final class TetrisSizes {
     /**
      * Size of the score display panel (bottom right).
      */
-    public static final Dimension SCORE_DISP_SIZE = new Dimension(400, 400);
+    public static final Dimension SCORE_DISP_SIZE = new Dimension(300, 500);
 
     /**
      * Size of the next piece display panel (top right).
      */
-    public static final Dimension NEXT_PIECE_DISP_SIZE = new Dimension(400, 400);
+    public static final Dimension NEXT_PIECE_DISP_SIZE = new Dimension(300, 300);
 
     // Private constructor to prevent instantiation
     private TetrisSizes() {
