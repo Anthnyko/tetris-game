@@ -30,18 +30,38 @@ Included:
 
 ---
 
-## 🚀 Sprint 0 Contribution:
+## 🚀 Sprint 1 Contribution:
 
 ### Luke:
-Luke took the role of Meeting Manager and kept us on track throughout the meeting. Made sure to communicate his worries and allow for other members to speak up and have clear communication on the ideas and plans for future sprints.
+Luke took the role of Meeting Manager and kept us on track throughout the meeting. 
+Made sure to communicate his worries and allow for other members to speak up and 
+have clear communication on the ideas and plans for future sprints. Luke proposed 
+the division of labor for the project and made sure the group was on track.
 ### Anthony:
-Anthony volunteered as Meeting Scribe; his task was to log all of the discussions and key ideas created throughout the entire meeting. Made sure to introduce himself to other members before the first meeting. Took the lead to help decide the times for the first meeting.
-### Chris:
-Chris took the role of the Git/GitHub SME, he created our project repo and all the branches ahead of time to make sure everyone was on the same page. Took charge of creating the general layout for our Tetris front-end before sprint 1.
-### Marc:
-Marc came prepared at the meeting and made sure to be transparent to allow for clear communication. Voiced his concerns and skill sets so that team members could work around and build a healthy team environment for everyone. 
+Anthony implemented the next piece display and created the menu bar. He took the initiative
+to figure out how to render Tetris pieces to the GUI. His work on the next piece display
+became the foundation for how Chris implemented rendering logic for the Tetris board.
 
+Anthony also discovered how to center a Tetris piece within the display. He calculated the
+bounding box of the piece and used that information to position it accurately.
+### Chris:
+Chris developed the Tetris board and centralized the rendering logic for drawing pieces and
+frozen blocks inside a utility class. He also created a `style` package containing the GUI's
+style definitions, including widths, colors, and other layout details.
+
+Chris built the main GUI layout by creating a dedicated `JPanel` for the Tetris board, 
+next piece display, and score display. He managed all GitHub pull requests, preventing merge 
+conflicts and keeping collaboration smooth.
+
+He created a static logger for the entire project, added key listeners to the Tetris board,
+and implemented the game timer. The Swing timer was synchronized with the game controls so
+that the game advances by one step per second.
+
+### Marc:
+Marc resolved checkstyle errors and refined several style details for the game. He also
+worked on the Tetris board and experimented with animating Tetris pieces using the key
+listeners and rendering logic that Chris created.
 ---
 
-## 💬 Sprint 0 Comments:
-- Decided to work on the layout/orientation of our Tetris front-end ahead of time.
+## 💬 Sprint 1 Comments:
+- The group worked ahead of schedule and has already started implementing sprint 2 features. 

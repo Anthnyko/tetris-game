@@ -92,7 +92,6 @@ public class TetrisGui extends JPanel {
 
         game.newGame();
 
-
         final Timer timer = new Timer(1000, e -> game.step());
 
         final TetrisGui tetrisGui = new TetrisGui(game);
