@@ -15,8 +15,6 @@
 
 ## 📄 Project Information
 
-This is the starter code template for TCSS 305 assignments.
-
 Included:
 
 - Checkstyle rule structure
@@ -61,7 +59,6 @@ that the game advances by one step per second.
 Marc resolved checkstyle errors and refined several style details for the game. He also
 worked on the Tetris board and experimented with animating Tetris pieces using the key
 listeners and rendering logic that Chris created.
----
 
 ## 💬 Sprint 1 Comments:
 - The group worked ahead of schedule and has already started implementing sprint 2 features. 
