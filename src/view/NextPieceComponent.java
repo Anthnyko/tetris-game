@@ -1,6 +1,7 @@
 package view;
 
 import edu.uw.tcss.model.GameControls;
+import edu.uw.tcss.model.GameEvent;
 import edu.uw.tcss.model.PropertyChangeEnabledGameControls;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -25,11 +26,6 @@ public class NextPieceComponent extends JPanel
      */
     private final Dimension myDimension = TetrisSizes.NEXT_PIECE_DISP_SIZE;
 
-    /**
-     * Model Context.
-     */
-    private final PropertyChangeEnabledGameControls myGameControls;
-
     /** The piece to display. */
     private GameControls.IndividualPiece myPiece;
 
@@ -39,7 +35,6 @@ public class NextPieceComponent extends JPanel
      */
     public NextPieceComponent(final PropertyChangeEnabledGameControls theControls) {
         super();
-        myGameControls = theControls;
         myPiece = null;
         setupLayout();
     }
@@ -47,9 +42,11 @@ public class NextPieceComponent extends JPanel
 
     @Override
     public void propertyChange(final PropertyChangeEvent theEvent) {
-        if ("NextPieceChanged".equals(theEvent.getPropertyName())) {
-            myPiece = (GameControls.IndividualPiece) theEvent.getNewValue();
-            repaint(); // trigger redraw
+        if (theEvent.getNewValue() instanceof final GameEvent event) {
+            if ("NextPieceChanged".equals(theEvent.getPropertyName())) {
+                myPiece = (GameControls.IndividualPiece) theEvent.getNewValue();
+                repaint(); // trigger redraw
+            }
         }
     }
 
