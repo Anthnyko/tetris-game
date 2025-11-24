@@ -30,8 +30,8 @@ public class NextPieceComponent extends JPanel
      */
     private final PropertyChangeEnabledGameControls myGameControls;
 
-    /** The piece to display (mock T block for now). */
-    private final GameControls.IndividualPiece myPiece;
+    /** The piece to display. */
+    private GameControls.IndividualPiece myPiece;
 
     /**
      *
@@ -40,34 +40,28 @@ public class NextPieceComponent extends JPanel
     public NextPieceComponent(final PropertyChangeEnabledGameControls theControls) {
         super();
         myGameControls = theControls;
+        myPiece = null;
         setupLayout();
-        // Mock T-tetromino definition
-        myPiece = new GameControls.IndividualPiece(
-                new GameControls.Point[] {
-                    new GameControls.Point(0, 1), // left
-                    new GameControls.Point(1, 1), // center
-                    new GameControls.Point(2, 1), // right
-                    new GameControls.Point(1, 0)  // bottom
-                },
-                GameControls.Block.T
-        );
     }
 
 
     @Override
     public void propertyChange(final PropertyChangeEvent theEvent) {
-
-
+        if ("NextPieceChanged".equals(theEvent.getPropertyName())) {
+            myPiece = (GameControls.IndividualPiece) theEvent.getNewValue();
+            repaint(); // trigger redraw
+        }
     }
 
     @Override
     public void paintComponent(final Graphics theGraphics) {
         super.paintComponent(theGraphics);
-        final Graphics2D g2d = (Graphics2D) theGraphics;
-        // for better graphics display
-        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-
-        drawPiece(g2d, myPiece);
+        if (myPiece != null) {
+            final Graphics2D g2d = (Graphics2D) theGraphics;
+            g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                    RenderingHints.VALUE_ANTIALIAS_ON);
+            drawPiece(g2d, myPiece);
+        }
     }
 
     /** Computes the bounds of the tetris piece. */
