@@ -71,7 +71,7 @@ public final class MenuBuilder {
                             - Chris
                             - Luke
                             - Marc
-                            UW Tacoma Tetris Project Sprint 1"""));
+                            UW Tacoma Tetris Project"""));
         return aboutItem;
     }
 }
