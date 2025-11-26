@@ -3,6 +3,7 @@ package view;
 //Global Game Constants
 import static view.GlobalConst.LOGGER;
 
+import edu.uw.tcss.model.GameControls;
 import edu.uw.tcss.model.GameEvent;
 import edu.uw.tcss.model.PropertyChangeEnabledGameControls;
 import edu.uw.tcss.model.TetrisGame;
@@ -134,6 +135,20 @@ public class TetrisGui extends JPanel {
 
     }
 
+    //Temp PropertyChangeListener event for now, waiting for response on commands.
+    private void checkEventChanges(final PropertyChangeEvent theEvt) {
+        myGame.addPropertyChangeListener(evt -> {
+            if (evt.getNewValue() instanceof GameEvent.GameStateChanged e) {
+                switch (e.newState()) {
+                    case NEW -> startGame();
+                    case RUNNING -> System.out.println("game run");
+                    case PAUSED -> System.out.println("game paused");
+                    case OVER -> System.out.println("Game over");
+                    default -> { }
+                }
+            }
+        });
+    }
 
     /**
      * Add Listeners to subcomponents here.
