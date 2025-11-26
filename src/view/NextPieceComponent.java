@@ -89,14 +89,15 @@ public class NextPieceComponent extends JPanel
         final int offsetX = (getWidth() - pieceWidth * blockSize) / 2;
         final int offsetY = (getHeight() - pieceHeight * blockSize) / 2;
 
-        theG2d.translate(offsetX - minX * blockSize, offsetY + minY * blockSize);
+        final Graphics2D g2d = (Graphics2D) theG2d.create();
+
+        g2d.translate(offsetX - minX * blockSize, offsetY + minY * blockSize);
 
         final int utilWidth  = blockSize * 10;                     // sets Util's blockSize
         final int utilHeight = pieceHeight * blockSize;       // bottom-up space
         Util.drawPiece(theG2d, myPiece, utilWidth, utilHeight);
 
-        theG2d.dispose();
-
+        g2d.dispose();
     }
 
     /**
