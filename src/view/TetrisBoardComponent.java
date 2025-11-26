@@ -50,7 +50,6 @@ public class TetrisBoardComponent extends JPanel
         super();
         myGame = theControls;
         setupLayout();
-        bindKeyListeners();
     }
 
 
@@ -102,32 +101,5 @@ public class TetrisBoardComponent extends JPanel
         }
         // draw the frozen pieces.
         Util.drawFrozenBlocks(g2d, frozenBlocks, boardWidth, boardHeight);
-    }
-
-    /**
-     * Add key Listeners.
-     */
-    private void bindKeyListeners() {
-        addKeyListener(new MyKeyAdapter());
-    }
-
-
-    /**
-     * Helper Class to define behavior for each key event.
-     */
-    private final class MyKeyAdapter extends KeyAdapter {
-        @Override
-        public void keyPressed(final KeyEvent theKeyEvent) {
-            switch (theKeyEvent.getKeyCode()) {
-                case KeyEvent.VK_LEFT -> myGame.left();
-                case KeyEvent.VK_RIGHT -> myGame.right();
-                case KeyEvent.VK_DOWN -> myGame.down();
-                case KeyEvent.VK_UP, KeyEvent.VK_X -> myGame.rotateCW();  // Multiple keys!
-                case KeyEvent.VK_Z -> myGame.rotateCCW();
-                case KeyEvent.VK_SPACE -> myGame.drop();
-                case KeyEvent.VK_P -> myGame.togglePause();
-                default -> { }
-            }
-        }
     }
 }

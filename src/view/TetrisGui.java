@@ -9,12 +9,15 @@ import edu.uw.tcss.model.TetrisGame;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Toolkit;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.beans.PropertyChangeEvent;
 import java.io.Serial;
 import java.util.Arrays;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.Timer;
+
 
 /**
  * Graphical user interface for the tetris game. Holds and manages
@@ -66,6 +69,7 @@ public class TetrisGui extends JPanel {
         mySidePanel = new  SidePanelComponent(theGameControls);
         setupLayout();
         addListeners();
+        bindKeyListeners();
     }
 
     /**
@@ -130,6 +134,7 @@ public class TetrisGui extends JPanel {
 
     }
 
+
     /**
      * Add Listeners to subcomponents here.
      * Allow printEventChanges to subscribe to event changes.
@@ -144,5 +149,31 @@ public class TetrisGui extends JPanel {
     private void setupLayout() {
         add(myBoardComponent, BorderLayout.WEST);
         add(mySidePanel, BorderLayout.EAST);
+    }
+
+    /**
+     * Add key Listeners.
+     */
+    private void bindKeyListeners() {
+        addKeyListener(new MyKeyAdapter());
+    }
+
+    /**
+     * Helper Class to define behavior for each key event.
+     */
+    private final class MyKeyAdapter extends KeyAdapter {
+        @Override
+        public void keyPressed(final KeyEvent theKeyEvent) {
+            switch (theKeyEvent.getKeyCode()) {
+                case KeyEvent.VK_LEFT -> myGame.left();
+                case KeyEvent.VK_RIGHT -> myGame.right();
+                case KeyEvent.VK_DOWN -> myGame.down();
+                case KeyEvent.VK_UP, KeyEvent.VK_X -> myGame.rotateCW();  // Multiple keys!
+                case KeyEvent.VK_Z -> myGame.rotateCCW();
+                case KeyEvent.VK_SPACE -> myGame.drop();
+                case KeyEvent.VK_P -> myGame.togglePause();
+                default -> { }
+            }
+        }
     }
 }
