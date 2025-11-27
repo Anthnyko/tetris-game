@@ -78,6 +78,7 @@ public class TetrisGui extends JPanel {
      */
     public static void startGame(final PropertyChangeEnabledGameControls theGameControls) {
         final JFrame frame = new JFrame("Group 4 Tetris Game");
+        final Timer timer = new Timer(1000, e -> theGameControls.step());
         // exit application on close
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
@@ -85,11 +86,9 @@ public class TetrisGui extends JPanel {
         frame.setResizable(false);
 
         // attach the menu
-        frame.setJMenuBar(MenuBuilder.createMenuBar(frame, theGameControls));
+        frame.setJMenuBar(MenuBuilder.createMenuBar(frame, theGameControls, timer));
 
         theGameControls.newGame();
-
-        final Timer timer = new Timer(1000, e -> theGameControls.step());
 
         final TetrisGui tetrisGui = new TetrisGui(theGameControls);
         timer.start();

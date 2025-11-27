@@ -7,6 +7,7 @@ import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
+import javax.swing.Timer;
 
 /**
  * A utility class for constructing the menu bar used in the Tetris GUI.
@@ -28,29 +29,29 @@ public final class MenuBuilder {
      * @return a fully constructed JMenuBar with all menus and items
      */
     public static JMenuBar createMenuBar(final JFrame theFrame,
-                                         final PropertyChangeEnabledGameControls theGameControls) {
+                                         final PropertyChangeEnabledGameControls theGameControls,
+                                         final Timer theTimer) {
         final JMenuBar menuBar = new JMenuBar();
-        menuBar.add(createFileMenu(theFrame, theGameControls));
+        menuBar.add(createFileMenu(theFrame, theGameControls, theTimer));
         return menuBar;
     }
 
     private static JMenu createFileMenu(final JFrame theFrame,
-                                        final PropertyChangeEnabledGameControls theGameControls) {
+                                        final PropertyChangeEnabledGameControls theGameControls,
+                                        final Timer theTimer) {
         final JMenu fileMenu = new JMenu("File");
         fileMenu.add(createAboutItem(theFrame));
-        fileMenu.add(createNewGameItem(theFrame, theGameControls));
+        fileMenu.add(createNewGameItem(theFrame, theGameControls, theTimer));
         fileMenu.add(createExitItem(theFrame));
         return fileMenu;
     }
 
     private static JMenuItem createNewGameItem(final JFrame theFrame,
                                                final PropertyChangeEnabledGameControls
-                                                       theGameControls) {
+                                                       theGameControls,
+                                               final Timer theTimer) {
         final JMenuItem newGameItem = new JMenuItem("New Game");
-        newGameItem.addActionListener(e -> {
-            JOptionPane.showMessageDialog(theFrame, "A New Game is Starting!");
-            theGameControls.newGame();
-        });
+        newGameItem.addActionListener(e -> handleNewGame(theFrame, theGameControls, theTimer));
         return newGameItem;
     }
 
@@ -73,5 +74,16 @@ public final class MenuBuilder {
                             - Marc
                             UW Tacoma Tetris Project"""));
         return aboutItem;
+    }
+
+    private static void handleNewGame(final JFrame theFrame,
+                                      final PropertyChangeEnabledGameControls theGameControls,
+                                      final Timer theTimer) {
+        JOptionPane.showMessageDialog(theFrame, "A New Game is Starting!");
+        theGameControls.newGame();
+        theTimer.stop();
+        final int timerDelay = 1000;
+        theTimer.setDelay(timerDelay); // reset to initial speed
+        theTimer.start();
     }
 }
