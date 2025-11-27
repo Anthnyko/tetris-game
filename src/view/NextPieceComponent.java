@@ -1,5 +1,6 @@
 package view;
 
+
 import edu.uw.tcss.model.GameControls;
 import edu.uw.tcss.model.GameEvent;
 import edu.uw.tcss.model.PropertyChangeEnabledGameControls;
@@ -40,13 +41,28 @@ public class NextPieceComponent extends JPanel
         setupLayout();
     }
 
-
     @Override
     public void propertyChange(final PropertyChangeEvent theEvent) {
         if (theEvent.getNewValue() instanceof final GameEvent event) {
-            if ("NextPieceChanged".equals(theEvent.getPropertyName())) {
-                myPiece = (GameControls.IndividualPiece) theEvent.getNewValue();
-                repaint(); // trigger redraw
+
+            switch (event) {
+
+                case final GameEvent.CurrentPieceChanged e -> {
+                    if (myPiece == null) {
+                        // only trigger repaint when current piece changes
+                        // at the beginning of the game.
+                        myPiece = e.piece();
+                        repaint();
+                    }
+                }
+
+                case final GameEvent.NextPieceChanged e -> {
+                    // repaint every time the next piece changes.
+                    myPiece = e.piece();
+                    repaint();
+                }
+                default -> { }
+
             }
         }
     }
@@ -54,51 +70,14 @@ public class NextPieceComponent extends JPanel
     @Override
     public void paintComponent(final Graphics theGraphics) {
         super.paintComponent(theGraphics);
-        if (myPiece != null) {
-            final Graphics2D g2d = (Graphics2D) theGraphics;
-            g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
-                    RenderingHints.VALUE_ANTIALIAS_ON);
-            drawTetrisPiece(g2d, myPiece);
-        }
+        final Graphics2D g2d = (Graphics2D) theGraphics;
+
+        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                RenderingHints.VALUE_ANTIALIAS_ON);
+
+        Util.drawCenteredPiece(g2d, myPiece, getWidth(), getHeight());
     }
 
-    /** Computes the bounds of the tetris piece. */
-    private Bounds computeBounds(final GameControls.Point[] thePoints) {
-        final int[] bounds = Util.computeBounds(myPiece, thePoints);
-        final int minX = 0;
-        final int maxX = 1;
-        final int minY = 2;
-        final int maxY = 3;
-        return new Bounds(bounds[minX], bounds[maxX], bounds[minY], bounds[maxY]);
-    }
-
-    /** Draws the piece blocks with outlines. */
-    private void drawTetrisPiece(final Graphics2D theG2d,
-                                 final GameControls.IndividualPiece thePiece) {
-        final int blockSize = Math.min(getWidth(), getHeight()) / 7;
-
-        final Bounds bounds = computeBounds(myPiece.location());
-        final int minX = bounds.minX;
-        final int maxX = bounds.maxX;
-        final int minY = bounds.minY;
-        final int maxY = bounds.maxY;
-
-        final int pieceWidth = (maxX - minX) + 1;
-        final int pieceHeight = (maxY - minY) + 1;
-
-        final int offsetX = (getWidth() - pieceWidth * blockSize) / 2;
-        final int offsetY = (getHeight() - pieceHeight * blockSize) / 2;
-
-        final Graphics2D g2d = (Graphics2D) theG2d.create();
-
-        g2d.translate(offsetX - minX * blockSize, offsetY + minY * blockSize);
-
-        final int utilWidth  = blockSize * 10;                     // sets Util's blockSize
-        final int utilHeight = pieceHeight * blockSize;       // bottom-up space
-        Util.drawPiece(theG2d, myPiece, utilWidth, utilHeight);
-
-        g2d.dispose();
-    }
 
     /**
      * Set up this components' layout.
@@ -110,5 +89,4 @@ public class NextPieceComponent extends JPanel
 
     }
 
-    private record Bounds(int minX, int maxX, int minY, int maxY) { }
 }
