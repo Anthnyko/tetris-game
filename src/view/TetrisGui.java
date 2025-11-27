@@ -4,6 +4,8 @@ package view;
 //import static view.GlobalConst.LOGGER;
 
 import edu.uw.tcss.model.PropertyChangeEnabledGameControls;
+import edu.uw.tcss.model.TetrisGame;
+
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Toolkit;
@@ -74,9 +76,12 @@ public class TetrisGui extends JPanel {
      *      the same place. This is where we should instantiate our Model and add it to the
      *      controller and view.
      */
-    public static void startGame(final PropertyChangeEnabledGameControls theGameControls) {
+    public static void startGame() {
         final JFrame frame = new JFrame("Group 4 Tetris Game");
-        final Timer timer = new Timer(1000, e -> theGameControls.step());
+
+        final PropertyChangeEnabledGameControls game = new TetrisGame();
+
+        final Timer timer = new Timer(1000, e -> game.step());
         // exit application on close
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
@@ -84,11 +89,11 @@ public class TetrisGui extends JPanel {
         frame.setResizable(false);
 
         // attach the menu
-        frame.setJMenuBar(MenuBuilder.createMenuBar(frame, theGameControls, timer));
+        frame.setJMenuBar(MenuBuilder.createMenuBar(frame, game, timer));
 
-        theGameControls.newGame();
+        game.newGame();
 
-        final TetrisGui tetrisGui = new TetrisGui(theGameControls);
+        final TetrisGui tetrisGui = new TetrisGui(game);
         timer.start();
 
         frame.setContentPane(tetrisGui);
