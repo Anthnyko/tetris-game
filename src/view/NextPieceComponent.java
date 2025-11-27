@@ -115,6 +115,7 @@ public class NextPieceComponent extends JPanel
      * Set up this components' layout.
      */
     private void setupLayout() {
+        setOpaque(true);
         setPreferredSize(myDimension);
         setBackground(Color.BLUE);
 

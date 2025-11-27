@@ -47,6 +47,12 @@ public class SidePanelComponent extends JPanel
         setupLayout();
     }
 
+    public NextPieceComponent getNextPieceComponent() {
+        return myNextPieceComponent;
+    }
+    public  ScoreComponent getScoreComponent() {
+        return myScoreComponent;
+    }
 
     @Override
     public void propertyChange(final PropertyChangeEvent theEvent) {
