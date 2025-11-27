@@ -1,5 +1,6 @@
 package util;
 
+import edu.uw.tcss.model.GameControls;
 import edu.uw.tcss.model.GameControls.Block;
 import edu.uw.tcss.model.GameControls.FrozenBlocks;
 import edu.uw.tcss.model.GameControls.IndividualPiece;
@@ -44,6 +45,43 @@ public final class Util {
             maxY = Math.max(maxY, p.y());
         }
         return new Bounds(minX, maxX, minY, maxY);
+    }
+
+    /**
+     * Draw a centered tetris piece for the next piece display panel.
+     * @param theG2d graphics 2d object
+     * @param thePiece the tetris piece
+     */
+    public static void drawCenteredPiece(final Graphics2D theG2d,
+                                   final IndividualPiece thePiece,
+                                   final int theWidth, final int theHeight) {
+        if (thePiece != null) {
+
+            final int blockSize = Math.min(theWidth, theHeight) / 7;
+
+            final Bounds bounds = computeBounds(thePiece, thePiece.location());
+
+            final int minX = bounds.minX();
+            final int maxX = bounds.maxX();
+            final int minY = bounds.minY();
+            final int maxY = bounds.maxY();
+
+            final int startX = (theWidth - (maxX - minX + 1) * blockSize) / 2;
+            final int startY = (theHeight - (maxY - minY + 1) * blockSize) / 2;
+
+
+            // Draw blocks
+            for (final GameControls.Point p : thePiece.location()) {
+                final int x = startX + (p.x() - minX) * blockSize;
+                final int y = startY + (p.y() - minY) * blockSize;
+
+                theG2d.setColor(TetrisColors.getColor(thePiece.block()));
+                theG2d.fillRect(x, y, blockSize, blockSize);
+
+                theG2d.setColor(Color.BLACK);
+                theG2d.drawRect(x, y, blockSize, blockSize);
+            }
+        }
     }
 
     /**
@@ -160,7 +198,6 @@ public final class Util {
         return new FrozenBlocks(List.of(frozenBlocks));
     }
 
-
     /**
      * Record to hold object bounding boxes.
      * @param minX the min x value of bounding box
@@ -169,5 +206,6 @@ public final class Util {
      * @param maxY the max y value of the bounding box
      */
     public record Bounds(int minX, int maxX, int minY, int maxY) { }
+
 
 }
