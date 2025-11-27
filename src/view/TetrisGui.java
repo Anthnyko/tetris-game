@@ -1,19 +1,19 @@
 package view;
 
 //Global Game Constants
-import static view.GlobalConst.LOGGER;
+//import static view.GlobalConst.LOGGER;
 
-import edu.uw.tcss.model.GameEvent;
 import edu.uw.tcss.model.PropertyChangeEnabledGameControls;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Toolkit;
-import java.beans.PropertyChangeEvent;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.io.Serial;
-import java.util.Arrays;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.Timer;
+
 
 /**
  * Graphical user interface for the tetris game. Holds and manages
@@ -34,12 +34,10 @@ public class TetrisGui extends JPanel {
     /** The Dimension of the screen. */
     private static final Dimension SCREEN_SIZE = KIT.getScreenSize();
 
-
     /**
      * The Board Component of the Tetris Game.
      */
     private final TetrisBoardComponent myBoardComponent;
-
 
     /**
      * Side Panel that houses the Score and NextPiece Components.
@@ -61,7 +59,7 @@ public class TetrisGui extends JPanel {
     public TetrisGui(final PropertyChangeEnabledGameControls theGameControls) {
         super(new BorderLayout());
         myGame = theGameControls;
-        myBoardComponent = new TetrisBoardComponent(theGameControls);
+        myBoardComponent = new TetrisBoardComponent();
         mySidePanel = new  SidePanelComponent(theGameControls);
         setupLayout();
         addListeners();
@@ -101,30 +99,11 @@ public class TetrisGui extends JPanel {
                 SCREEN_SIZE.height / 2 - frame.getHeight() / 2);
 
         frame.setVisible(true);
+
+        // Add key listener to the frame
+        frame.addKeyListener(tetrisGui.new MyKeyAdapter());
     }
 
-    /**
-     * Print change events as they occur in the game.
-     * @param theEvt Change events that occur in the game.
-     */
-    private void printEventChanges(final PropertyChangeEvent theEvt) {
-        if (theEvt.getNewValue() instanceof final GameEvent event) {
-            switch (event) {
-                case final GameEvent.GameStateChanged e ->
-                    LOGGER.info("State: " + e.newState());
-
-                case final GameEvent.CurrentPieceChanged e ->
-                    LOGGER.info("Piece at: "
-                                + Arrays.toString(e.piece().location()));
-
-                case final GameEvent.RowsCleared e ->
-                    LOGGER.info("Cleared " + e.count() + " rows!");
-
-                default -> { }
-            }
-        }
-
-    }
 
     /**
      * Add Listeners to subcomponents here.
@@ -132,6 +111,7 @@ public class TetrisGui extends JPanel {
      */
     private void addListeners() {
         myGame.addPropertyChangeListener(myBoardComponent);
+        myGame.addPropertyChangeListener(mySidePanel.getNextPieceComponent());
     }
 
     /**
@@ -140,5 +120,25 @@ public class TetrisGui extends JPanel {
     private void setupLayout() {
         add(myBoardComponent, BorderLayout.WEST);
         add(mySidePanel, BorderLayout.EAST);
+    }
+
+
+    /**
+     * Helper Class to define behavior for each key event.
+     */
+    private final class MyKeyAdapter extends KeyAdapter {
+        @Override
+        public void keyPressed(final KeyEvent theKeyEvent) {
+            switch (theKeyEvent.getKeyCode()) {
+                case KeyEvent.VK_LEFT -> myGame.left();
+                case KeyEvent.VK_RIGHT -> myGame.right();
+                case KeyEvent.VK_DOWN -> myGame.down();
+                case KeyEvent.VK_UP, KeyEvent.VK_X -> myGame.rotateCW();  // Multiple keys!
+                case KeyEvent.VK_Z -> myGame.rotateCCW();
+                case KeyEvent.VK_SPACE -> myGame.drop();
+                case KeyEvent.VK_P -> myGame.togglePause();
+                default -> { }
+            }
+        }
     }
 }
