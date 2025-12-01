@@ -130,7 +130,7 @@ public class TetrisGui extends JPanel
     private void addListeners() {
         myGame.addPropertyChangeListener(myBoardComponent);
         myGame.addPropertyChangeListener(mySidePanel.getNextPieceComponent());
-//        myGame.addPropertyChangeListener(this);
+        myGame.addPropertyChangeListener(this);
     }
 
     /**
