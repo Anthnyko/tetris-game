@@ -2,20 +2,23 @@ package view;
 
 //Global Game Constants
 //import static view.GlobalConst.LOGGER;
+import static view.GlobalConst.LOGGER;
 
+
+import edu.uw.tcss.model.GameEvent;
 import edu.uw.tcss.model.PropertyChangeEnabledGameControls;
 import edu.uw.tcss.model.TetrisGame;
-
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
 import java.io.Serial;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.Timer;
-
 
 /**
  * Graphical user interface for the tetris game. Holds and manages
@@ -24,7 +27,8 @@ import javax.swing.Timer;
  * @author ...
  * @version Winter 2025
  */
-public class TetrisGui extends JPanel {
+public class TetrisGui extends JPanel
+    implements  PropertyChangeListener {
 
     @Serial
     private static final long serialVersionUID = -4024144513823395712L;
@@ -35,6 +39,11 @@ public class TetrisGui extends JPanel {
 
     /** The Dimension of the screen. */
     private static final Dimension SCREEN_SIZE = KIT.getScreenSize();
+
+    /**
+     * Swing Timer to control game start, pause.
+     */
+    private final Timer myTimer;
 
     /**
      * The Board Component of the Tetris Game.
@@ -52,17 +61,20 @@ public class TetrisGui extends JPanel {
     private final PropertyChangeEnabledGameControls myGame;
 
 
+
     /**
      * Container Class that houses all the subcomponents of
      * the tetris game: The Tetris Board, The Score Display, The Next Piece Display.
      * @param theGameControls An interface that syncs the game controls with event changes, and
      *                        has the ability to modify the game state properties.
      */
-    public TetrisGui(final PropertyChangeEnabledGameControls theGameControls) {
+    public TetrisGui(final PropertyChangeEnabledGameControls theGameControls,
+                     final Timer theTimer) {
         super(new BorderLayout());
         myGame = theGameControls;
         myBoardComponent = new TetrisBoardComponent();
         mySidePanel = new  SidePanelComponent(theGameControls);
+        myTimer = theTimer;
         setupLayout();
         addListeners();
     }
@@ -93,8 +105,7 @@ public class TetrisGui extends JPanel {
 
         game.newGame();
 
-        final TetrisGui tetrisGui = new TetrisGui(game);
-        timer.start();
+        final TetrisGui tetrisGui = new TetrisGui(game, timer);
 
         frame.setContentPane(tetrisGui);
 
@@ -107,6 +118,8 @@ public class TetrisGui extends JPanel {
 
         // Add key listener to the frame
         frame.addKeyListener(tetrisGui.new MyKeyAdapter());
+
+        timer.start();
     }
 
 
@@ -117,6 +130,7 @@ public class TetrisGui extends JPanel {
     private void addListeners() {
         myGame.addPropertyChangeListener(myBoardComponent);
         myGame.addPropertyChangeListener(mySidePanel.getNextPieceComponent());
+//        myGame.addPropertyChangeListener(this);
     }
 
     /**
@@ -125,6 +139,20 @@ public class TetrisGui extends JPanel {
     private void setupLayout() {
         add(myBoardComponent, BorderLayout.WEST);
         add(mySidePanel, BorderLayout.EAST);
+    }
+
+    @Override
+    public void propertyChange(final PropertyChangeEvent theEvent) {
+        if (theEvent.getNewValue() instanceof final GameEvent.GameStateChanged event) {
+            switch (event.newState()) {
+                case NEW -> LOGGER.info("State: New");
+                case PAUSED -> myTimer.stop();
+                case OVER -> LOGGER.info("State: Over");
+                case RUNNING -> LOGGER.info("State: Running");
+                default -> { }
+
+            }
+        }
     }
 
 
