@@ -92,10 +92,10 @@ rendering issues and ensuring the preview panel updates correctly when new piece
 queued.
 
 ### Marc:
-Mark refactored the code by moving the action listeners Chris originally implemented in the
+Marc refactored the code by moving the action listeners Chris originally implemented in the
 TetrisBoardComponent up into the top-level GUI class, TetrisGui. He also experimented with 
 logging game-state change events to better understand how the system was responding to user input.
-Mark then attempted to animate the Tetris pieces but ran into difficulties. With Chris’s guidance
+Marc then attempted to animate the Tetris pieces but ran into difficulties. With Chris’s guidance
 and troubleshooting help, he was eventually able to get the animation working.
 
 ## 💬 Sprint 2 Comments:
