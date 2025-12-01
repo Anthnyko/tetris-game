@@ -20,6 +20,16 @@ public final class TetrisSizes {
     public static final Dimension BOARD_SIZE = new Dimension(400, 800);
 
     /**
+     * Number of rows in the Tetris Board
+     */
+    public static final int NUM_ROWS = 20;
+
+    /**
+     * Number of columns in the Tetris Board.
+     */
+    public static final int NUM_COLS = 10;
+
+    /**
      * Size of the side panel (right panel).
      */
     public static final Dimension SIDE_PANEL_SIZE = new Dimension(300, 800);
@@ -39,9 +49,15 @@ public final class TetrisSizes {
      */
     public static final Dimension NEXT_PIECE_DISP_SIZE = new Dimension(300, 300);
 
+    /**
+     * Tetris Board Units
+     */
+
     // Private constructor to prevent instantiation
     private TetrisSizes() {
         super();
         throw new AssertionError("Cannot instantiate TetrisStyles");
     }
+
+
 }

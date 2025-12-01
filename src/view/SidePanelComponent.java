@@ -44,9 +44,16 @@ public class SidePanelComponent extends JPanel
         super(new BorderLayout());
         myScoreComponent = new ScoreComponent(theGameControls);
         myNextPieceComponent = new NextPieceComponent(theGameControls);
+        theGameControls.addPropertyChangeListener(myScoreComponent);
         setupLayout();
     }
 
+    public NextPieceComponent getNextPieceComponent() {
+        return myNextPieceComponent;
+    }
+    public  ScoreComponent getScoreComponent() {
+        return myScoreComponent;
+    }
 
     @Override
     public void propertyChange(final PropertyChangeEvent theEvent) {

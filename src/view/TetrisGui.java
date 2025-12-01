@@ -1,7 +1,9 @@
 package view;
 
 //Global Game Constants
+//import static view.GlobalConst.LOGGER;
 import static view.GlobalConst.LOGGER;
+
 
 import edu.uw.tcss.model.GameEvent;
 import edu.uw.tcss.model.PropertyChangeEnabledGameControls;
@@ -9,9 +11,11 @@ import edu.uw.tcss.model.TetrisGame;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Toolkit;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
 import java.io.Serial;
-import java.util.Arrays;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.Timer;
@@ -23,7 +27,8 @@ import javax.swing.Timer;
  * @author ...
  * @version Winter 2025
  */
-public class TetrisGui extends JPanel {
+public class TetrisGui extends JPanel
+    implements  PropertyChangeListener {
 
     @Serial
     private static final long serialVersionUID = -4024144513823395712L;
@@ -35,12 +40,15 @@ public class TetrisGui extends JPanel {
     /** The Dimension of the screen. */
     private static final Dimension SCREEN_SIZE = KIT.getScreenSize();
 
+    /**
+     * Swing Timer to control game start, pause.
+     */
+    private final Timer myTimer;
 
     /**
      * The Board Component of the Tetris Game.
      */
     private final TetrisBoardComponent myBoardComponent;
-
 
     /**
      * Side Panel that houses the Score and NextPiece Components.
@@ -53,17 +61,20 @@ public class TetrisGui extends JPanel {
     private final PropertyChangeEnabledGameControls myGame;
 
 
+
     /**
      * Container Class that houses all the subcomponents of
      * the tetris game: The Tetris Board, The Score Display, The Next Piece Display.
      * @param theGameControls An interface that syncs the game controls with event changes, and
      *                        has the ability to modify the game state properties.
      */
-    public TetrisGui(final PropertyChangeEnabledGameControls theGameControls) {
+    public TetrisGui(final PropertyChangeEnabledGameControls theGameControls,
+                     final Timer theTimer) {
         super(new BorderLayout());
         myGame = theGameControls;
-        myBoardComponent = new TetrisBoardComponent(theGameControls);
+        myBoardComponent = new TetrisBoardComponent();
         mySidePanel = new  SidePanelComponent(theGameControls);
+        myTimer = theTimer;
         setupLayout();
         addListeners();
     }
@@ -79,6 +90,10 @@ public class TetrisGui extends JPanel {
      */
     public static void startGame() {
         final JFrame frame = new JFrame("Group 4 Tetris Game");
+
+        final PropertyChangeEnabledGameControls game = new TetrisGame();
+
+        final Timer timer = new Timer(1000, e -> game.step());
         // exit application on close
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
@@ -86,16 +101,11 @@ public class TetrisGui extends JPanel {
         frame.setResizable(false);
 
         // attach the menu
-        frame.setJMenuBar(MenuBuilder.createMenuBar(frame));
-
-        final TetrisGame game = new TetrisGame();
+        frame.setJMenuBar(MenuBuilder.createMenuBar(frame, game, timer));
 
         game.newGame();
 
-        final Timer timer = new Timer(1000, e -> game.step());
-
-        final TetrisGui tetrisGui = new TetrisGui(game);
-        timer.start();
+        final TetrisGui tetrisGui = new TetrisGui(game, timer);
 
         frame.setContentPane(tetrisGui);
 
@@ -105,30 +115,13 @@ public class TetrisGui extends JPanel {
                 SCREEN_SIZE.height / 2 - frame.getHeight() / 2);
 
         frame.setVisible(true);
+
+        // Add key listener to the frame
+        frame.addKeyListener(tetrisGui.new MyKeyAdapter());
+
+        timer.start();
     }
 
-    /**
-     * Print change events as they occur in the game.
-     * @param theEvt Change events that occur in the game.
-     */
-    private void printEventChanges(final PropertyChangeEvent theEvt) {
-        if (theEvt.getNewValue() instanceof final GameEvent event) {
-            switch (event) {
-                case final GameEvent.GameStateChanged e ->
-                    LOGGER.info("State: " + e.newState());
-
-                case final GameEvent.CurrentPieceChanged e ->
-                    LOGGER.info("Piece at: "
-                                + Arrays.toString(e.piece().location()));
-
-                case final GameEvent.RowsCleared e ->
-                    LOGGER.info("Cleared " + e.count() + " rows!");
-
-                default -> { }
-            }
-        }
-
-    }
 
     /**
      * Add Listeners to subcomponents here.
@@ -136,6 +129,8 @@ public class TetrisGui extends JPanel {
      */
     private void addListeners() {
         myGame.addPropertyChangeListener(myBoardComponent);
+        myGame.addPropertyChangeListener(mySidePanel.getNextPieceComponent());
+//        myGame.addPropertyChangeListener(this);
     }
 
     /**
@@ -144,5 +139,39 @@ public class TetrisGui extends JPanel {
     private void setupLayout() {
         add(myBoardComponent, BorderLayout.WEST);
         add(mySidePanel, BorderLayout.EAST);
+    }
+
+    @Override
+    public void propertyChange(final PropertyChangeEvent theEvent) {
+        if (theEvent.getNewValue() instanceof final GameEvent.GameStateChanged event) {
+            switch (event.newState()) {
+                case NEW -> LOGGER.info("State: New");
+                case PAUSED -> myTimer.stop();
+                case OVER -> LOGGER.info("State: Over");
+                case RUNNING -> LOGGER.info("State: Running");
+                default -> { }
+
+            }
+        }
+    }
+
+
+    /**
+     * Helper Class to define behavior for each key event.
+     */
+    private final class MyKeyAdapter extends KeyAdapter {
+        @Override
+        public void keyPressed(final KeyEvent theKeyEvent) {
+            switch (theKeyEvent.getKeyCode()) {
+                case KeyEvent.VK_LEFT -> myGame.left();
+                case KeyEvent.VK_RIGHT -> myGame.right();
+                case KeyEvent.VK_DOWN -> myGame.down();
+                case KeyEvent.VK_UP, KeyEvent.VK_X -> myGame.rotateCW();  // Multiple keys!
+                case KeyEvent.VK_Z -> myGame.rotateCCW();
+                case KeyEvent.VK_SPACE -> myGame.drop();
+                case KeyEvent.VK_P -> myGame.togglePause();
+                default -> { }
+            }
+        }
     }
 }
