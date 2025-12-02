@@ -73,7 +73,7 @@ public final class Util {
             // Draw blocks
             for (final GameControls.Point p : thePiece.location()) {
                 final int x = startX + (p.x() - minX) * blockSize;
-                final int y = startY + (p.y() - minY) * blockSize;
+                final int y = startY + (maxY - p.y()) * blockSize;
 
                 theG2d.setColor(TetrisColors.getColor(thePiece.block()));
                 theG2d.fillRect(x, y, blockSize, blockSize);
