@@ -149,7 +149,7 @@ public class TetrisGui extends JPanel
                 case OVER ->
                     JOptionPane.showMessageDialog(JOptionPane.getFrameForComponent(this),
                         "Game Over!");
-                case RUNNING -> myTimer.start();
+                case RUNNING -> LOGGER.info("State: Running");
                 default -> { }
 
             }
