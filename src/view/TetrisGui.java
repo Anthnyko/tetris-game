@@ -17,6 +17,7 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.io.Serial;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.Timer;
 
@@ -103,8 +104,6 @@ public class TetrisGui extends JPanel
         // attach the menu
         frame.setJMenuBar(MenuBuilder.createMenuBar(frame, game, timer));
 
-        game.newGame();
-
         final TetrisGui tetrisGui = new TetrisGui(game, timer);
 
         frame.setContentPane(tetrisGui);
@@ -147,7 +146,9 @@ public class TetrisGui extends JPanel
             switch (event.newState()) {
                 case NEW -> LOGGER.info("State: New");
                 case PAUSED -> myTimer.stop();
-                case OVER -> LOGGER.info("State: Over");
+                case OVER ->
+                    JOptionPane.showMessageDialog(JOptionPane.getFrameForComponent(this),
+                        "Game Over!");
                 case RUNNING -> LOGGER.info("State: Running");
                 default -> { }
 
