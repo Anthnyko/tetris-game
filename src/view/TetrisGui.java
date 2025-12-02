@@ -103,8 +103,6 @@ public class TetrisGui extends JPanel
         // attach the menu
         frame.setJMenuBar(MenuBuilder.createMenuBar(frame, game, timer));
 
-        game.newGame();
-
         final TetrisGui tetrisGui = new TetrisGui(game, timer);
 
         frame.setContentPane(tetrisGui);
