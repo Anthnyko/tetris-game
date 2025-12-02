@@ -28,7 +28,7 @@ public class NextPieceComponent extends JPanel
      */
     private final Dimension myDimension = TetrisSizes.NEXT_PIECE_DISP_SIZE;
 
-    /** The piece to display. */
+    /** The piece to display in the Next Piece window. */
     private GameControls.IndividualPiece myPiece;
 
     /**
@@ -60,6 +60,12 @@ public class NextPieceComponent extends JPanel
                     // repaint every time the next piece changes.
                     myPiece = e.piece();
                     repaint();
+                }
+
+                case final GameEvent.GameStateChanged e -> {
+                    if (e.newState().equals(GameControls.GameState.OVER)) {
+                        myPiece = null;
+                    }
                 }
                 default -> { }
 

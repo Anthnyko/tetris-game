@@ -91,6 +91,9 @@ public class TetrisBoardComponent extends JPanel
                         LOGGER.info("New Game Started: creating new frozen blocks");
                         myFrozenBlocks =
                                 Util.createNewFrozenBlocks(NUM_COLS, NUM_ROWS);
+                    } else if (e.newState().equals(GameControls.GameState.OVER)) {
+                        myFrozenBlocks = null;
+                        myPiece = null;
                     }
                 }
 
