@@ -5,11 +5,13 @@ package view;
 import static view.GlobalConst.LOGGER;
 
 
+import edu.uw.tcss.model.GameControls;
 import edu.uw.tcss.model.GameEvent;
 import edu.uw.tcss.model.PropertyChangeEnabledGameControls;
 import edu.uw.tcss.model.TetrisGame;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
+import java.awt.Color;
 import java.awt.Toolkit;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
@@ -146,10 +148,21 @@ public class TetrisGui extends JPanel
             switch (event.newState()) {
                 case NEW -> LOGGER.info("State: New");
                 case PAUSED -> myTimer.stop();
-                case OVER ->
+                case OVER -> {
                         JOptionPane.showMessageDialog(JOptionPane.getFrameForComponent(this),
                                 "Game Over!");
-                case RUNNING -> myTimer.start();
+                        myBoardComponent.setBackground(Color.PINK);
+                }
+                case RUNNING, WORRY, PANIC -> { // Changes background color when entering WORRY and PANIC states.
+                    myTimer.start();
+                    if (event.newState() == GameControls.GameState.WORRY) {
+                        myBoardComponent.setBackground(Color.darkGray); // placeholder color
+                    } else if (event.newState() == GameControls.GameState.PANIC) {
+                        myBoardComponent.setBackground(Color.black); // placeholder color
+                    } else {
+                        myBoardComponent.setBackground(Color.PINK);
+                    }
+                }
                 default -> { }
 
             }
