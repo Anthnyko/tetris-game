@@ -99,6 +99,9 @@ public class TetrisGame implements PropertyChangeEnabledGameControls {
     // The current GameState
     private GameState myState;
 
+    // Panic Mode state.
+    private boolean panicModeEnabled = false;
+
     /**
      * A flag to indicate when moving a piece down is part of a drop operation.
      * This is used to prevent the Board from notifying observers for each incremental
@@ -249,7 +252,10 @@ public class TetrisGame implements PropertyChangeEnabledGameControls {
      */
     @Override
     public void endGame() {
-        if (myState == GameState.RUNNING || myState == GameState.PAUSED) {
+        if (myState == GameState.RUNNING
+                || myState == GameState.PAUSED
+                || myState == GameState.PANIC
+                || myState == GameState.WORRY) {
             setGameState(GameState.OVER);
         }
     }
@@ -557,6 +563,23 @@ public class TetrisGame implements PropertyChangeEnabledGameControls {
     }
 
     /**
+     * Enables or disables Panic Mode for this game.
+     * @param enabled true to enable Panic Mode, false to disable
+     */
+    @Override
+    public void setPanicModeEnabled(final boolean enabled) {
+        panicModeEnabled = enabled;
+    }
+
+    /**
+     * @return true if Panic Mode is enabled, false otherwise
+     */
+    @Override
+    public boolean isPanicModeEnabled() {
+        return panicModeEnabled;
+    }
+
+    /**
      * {@inheritDoc}
      * <p>
      *     Returns a textual representation of the Tetris board. Use this for sandboxing the Tetris
@@ -701,6 +724,7 @@ public class TetrisGame implements PropertyChangeEnabledGameControls {
                     null,
                     rowsClearedEvent);
         }
+        updateGameState();
     }
 
     /**
@@ -813,16 +837,54 @@ public class TetrisGame implements PropertyChangeEnabledGameControls {
 
     private void setGameState(final GameState theStatus) {
         final GameState oldStatus = myState;
-        myState = theStatus;
-        final GameEvent gameStateEvent = new GameEvent.GameStateChanged(
-                oldStatus,
-                myState,
-                GameEvent.now());
-        myPcs.firePropertyChange(gameStateEvent.getPropertyName(), null, gameStateEvent);
+        if (oldStatus != theStatus) {   // only fire if state changed
+            myState = theStatus;
+            final GameEvent gameStateEvent = new GameEvent.GameStateChanged(
+                    oldStatus,
+                    theStatus,
+                    GameEvent.now());
+            myPcs.firePropertyChange(gameStateEvent.getPropertyName(), null, gameStateEvent);
+        }
     }
 
     private boolean isRunning() {
-        return myState == GameState.RUNNING;
+        return myState == GameState.RUNNING
+                || myState == GameState.WORRY
+                || myState == GameState.PANIC;
+    }
+
+    private int getHighestFrozenBlockY() {
+        int highest = -1; // -1 means no frozen blocks yet
+        for (int row = 0; row < myHeight; row++) {
+            for (Block b : myFrozenBlocks.get(row)) {
+                if (b != null) {
+                    highest = Math.max(highest, row);
+                }
+            }
+        }
+        return highest;
+    }
+
+    private void updateGameState() {
+        GameState newState = GameState.RUNNING;
+        if (myState == GameState.OVER) {
+            return;
+        }
+
+        if (panicModeEnabled) {
+            final int highest = getHighestFrozenBlockY();
+            if (highest != -1) {
+                final int half = myHeight / 2;
+                final int threeQuarters = (myHeight * 3) / 4;
+
+                if (highest >= threeQuarters) {
+                    newState = GameState.PANIC;
+                } else if (highest >= half) {
+                    newState = GameState.WORRY;
+                }
+            }
+        }
+        setGameState(newState);
     }
 
 }
