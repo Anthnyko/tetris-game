@@ -149,9 +149,9 @@ public class TetrisGui extends JPanel
                 case NEW -> LOGGER.info("State: New");
                 case PAUSED -> myTimer.stop();
                 case OVER -> {
-                        JOptionPane.showMessageDialog(JOptionPane.getFrameForComponent(this),
+                    JOptionPane.showMessageDialog(JOptionPane.getFrameForComponent(this),
                                 "Game Over!");
-                        myBoardComponent.setBackground(Color.PINK);
+                    myBoardComponent.setBackground(Color.PINK);
                 }
                 case RUNNING, WORRY, PANIC -> { // Changes background color when entering WORRY and PANIC states.
                     myTimer.start();
