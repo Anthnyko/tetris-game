@@ -238,6 +238,16 @@ public interface GameControls {
          * It may not become RUNNING without requesting a new game.
          */
         OVER,
+        /**
+         * A Tetris game is WORRY. The game enters when a frozen block reaches halfway up the board.
+         * Functions just like RUNNING.
+         */
+        WORRY,
+        /**
+         * A Tetris game is PANIC. The game enters when a frozen block reaches 3/4 up the board.
+         * Functions just like RUNNING.
+         */
+        PANIC
     }
 
     /**
