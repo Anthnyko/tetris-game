@@ -140,6 +140,17 @@ public interface GameControls {
     void togglePause();
 
     /**
+     * Enables or disables Panic Mode for the game.
+     * @param enabled true to enable Panic Mode, false to disable
+     */
+    void setPanicModeEnabled(boolean enabled);
+
+    /**
+     * @return true if Panic Mode is enabled, false otherwise
+     */
+    boolean isPanicModeEnabled();
+
+    /**
      * Data class that represents a "point" on the Tetris game board. Positive x
      * moves right across "columns" of <code>Block</code> objects. Positive y
      * moves up "rows" of <code>Block</code> objects.
