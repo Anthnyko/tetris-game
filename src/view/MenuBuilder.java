@@ -8,6 +8,7 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.Timer;
+import javax.swing.JCheckBoxMenuItem;
 
 /**
  * A utility class for constructing the menu bar used in the Tetris GUI.
@@ -33,6 +34,7 @@ public final class MenuBuilder {
                                          final Timer theTimer) {
         final JMenuBar menuBar = new JMenuBar();
         menuBar.add(createFileMenu(theFrame, theGameControls, theTimer));
+        menuBar.add(createPanicItem(theFrame, theGameControls));
         return menuBar;
     }
 
@@ -74,6 +76,12 @@ public final class MenuBuilder {
                             - Marc
                             UW Tacoma Tetris Project"""));
         return aboutItem;
+    }
+
+    private static JMenuItem createPanicItem(final JFrame theFrame, final PropertyChangeEnabledGameControls theGameControls) {
+        final JMenuItem panicModeToggle = new JCheckBoxMenuItem("Panic Mode");
+        panicModeToggle.addActionListener(e -> theGameControls.setPanicModeEnabled(panicModeToggle.isSelected()));
+        return panicModeToggle;
     }
 
     private static void handleNewGame(final JFrame theFrame,
