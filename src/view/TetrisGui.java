@@ -5,11 +5,13 @@ package view;
 import static view.GlobalConst.LOGGER;
 
 
+import edu.uw.tcss.model.GameControls;
 import edu.uw.tcss.model.GameEvent;
 import edu.uw.tcss.model.PropertyChangeEnabledGameControls;
 import edu.uw.tcss.model.TetrisGame;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
+import java.awt.Color;
 import java.awt.Toolkit;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
@@ -17,6 +19,7 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.io.Serial;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.Timer;
 
@@ -103,8 +106,6 @@ public class TetrisGui extends JPanel
         // attach the menu
         frame.setJMenuBar(MenuBuilder.createMenuBar(frame, game, timer));
 
-        game.newGame();
-
         final TetrisGui tetrisGui = new TetrisGui(game, timer);
 
         frame.setContentPane(tetrisGui);
@@ -147,8 +148,21 @@ public class TetrisGui extends JPanel
             switch (event.newState()) {
                 case NEW -> LOGGER.info("State: New");
                 case PAUSED -> myTimer.stop();
-                case OVER -> LOGGER.info("State: Over");
-                case RUNNING -> LOGGER.info("State: Running");
+                case OVER -> {
+                    JOptionPane.showMessageDialog(JOptionPane.getFrameForComponent(this),
+                                "Game Over!");
+                    myBoardComponent.setBackground(Color.PINK);
+                }
+                case RUNNING, WORRY, PANIC -> { // Changes background color when entering WORRY and PANIC states.
+                    myTimer.start();
+                    if (event.newState() == GameControls.GameState.WORRY) {
+                        myBoardComponent.setBackground(Color.darkGray); // placeholder color
+                    } else if (event.newState() == GameControls.GameState.PANIC) {
+                        myBoardComponent.setBackground(Color.black); // placeholder color
+                    } else {
+                        myBoardComponent.setBackground(Color.PINK);
+                    }
+                }
                 default -> { }
 
             }

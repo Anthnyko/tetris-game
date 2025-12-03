@@ -2,6 +2,7 @@ package view;
 
 import edu.uw.tcss.model.PropertyChangeEnabledGameControls;
 import java.awt.event.WindowEvent;
+import javax.swing.JCheckBoxMenuItem;
 import javax.swing.JFrame;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
@@ -33,6 +34,7 @@ public final class MenuBuilder {
                                          final Timer theTimer) {
         final JMenuBar menuBar = new JMenuBar();
         menuBar.add(createFileMenu(theFrame, theGameControls, theTimer));
+        menuBar.add(createPanicItem(theFrame, theGameControls));
         return menuBar;
     }
 
@@ -42,6 +44,7 @@ public final class MenuBuilder {
         final JMenu fileMenu = new JMenu("File");
         fileMenu.add(createAboutItem(theFrame));
         fileMenu.add(createNewGameItem(theFrame, theGameControls, theTimer));
+        fileMenu.add(createGameOverItem(theFrame, theGameControls));
         fileMenu.add(createExitItem(theFrame));
         return fileMenu;
     }
@@ -74,6 +77,23 @@ public final class MenuBuilder {
                             - Marc
                             UW Tacoma Tetris Project"""));
         return aboutItem;
+    }
+
+    private static JMenuItem createPanicItem(final JFrame theFrame,
+                                             final PropertyChangeEnabledGameControls
+                                                     theGameControls) {
+        final JMenuItem panicModeToggle = new JCheckBoxMenuItem("Panic Mode");
+        panicModeToggle.addActionListener(e ->
+                theGameControls.setPanicModeEnabled(panicModeToggle.isSelected()));
+        return panicModeToggle;
+    }
+
+    private static JMenuItem createGameOverItem(final JFrame theFrame,
+                                                final PropertyChangeEnabledGameControls
+                                                        theGameControls) {
+        final JMenuItem gameOverItem = new JMenuItem("End Game");
+        gameOverItem.addActionListener(e -> theGameControls.endGame());
+        return gameOverItem;
     }
 
     private static void handleNewGame(final JFrame theFrame,
