@@ -14,7 +14,9 @@ import java.awt.RenderingHints;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import javax.swing.JPanel;
+import style.TetrisColors;
 import style.TetrisSizes;
+import util.AudioPlayer;
 import util.Util;
 
 /**
@@ -70,7 +72,7 @@ public class TetrisBoardComponent extends JPanel
     private void setupLayout() {
         setOpaque(true);
         setPreferredSize(SIZE);
-        setBackground(Color.PINK);
+        setBackground(Color.PINK); // default color before gradient repaint
         repaint();
     }
 
@@ -83,12 +85,8 @@ public class TetrisBoardComponent extends JPanel
         if (theEvent.getNewValue() instanceof final GameEvent event) {
             switch (event) {
                 case final GameEvent.GameStateChanged e -> {
-                    LOGGER.info("State: " + e.newState());
                     // create new blank frozen blocks object all filled with null
                     if (e.newState().equals(GameControls.GameState.NEW)) {
-                        // this needs to get moved from hardcoded to dynamic values
-                        // they can change based on which game board the user chooses.
-                        LOGGER.info("New Game Started: creating new frozen blocks");
                         myFrozenBlocks =
                                 Util.createNewFrozenBlocks(NUM_COLS, NUM_ROWS);
                     } else if (e.newState().equals(GameControls.GameState.OVER)) {
@@ -106,10 +104,14 @@ public class TetrisBoardComponent extends JPanel
 
                 case final GameEvent.FrozenBlocksChanged e -> {
                     setFrozenBlocks(e.blocks());
+                    AudioPlayer.playSound("/resources/frozen.wav");
                     repaint();
                 }
-                case final GameEvent.RowsCleared e ->
+                case final GameEvent.RowsCleared e -> {
                     LOGGER.info("Cleared " + e.count() + " rows!");
+//                    AudioPlayer.playSound("/resources/fah.wav");
+                    handleRowsClearedSoundFx(e.count());
+                }
 
                 default -> { }
             }
@@ -120,6 +122,7 @@ public class TetrisBoardComponent extends JPanel
     public void paintComponent(final Graphics theGraphics) {
         super.paintComponent(theGraphics);
         final Graphics2D g2d = (Graphics2D) theGraphics;
+        TetrisColors.paintBackground(g2d, getWidth(), getHeight());
 
         // for better graphics display
         g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
@@ -134,5 +137,18 @@ public class TetrisBoardComponent extends JPanel
         Util.drawFrozenBlocks(g2d, myFrozenBlocks, boardWidth, boardHeight);
     }
 
+    private static void handleRowsClearedSoundFx(final int theRowsCleared) {
+
+        if (theRowsCleared == 1) {
+            AudioPlayer.playSound("/resources/1_row_cleared.wav");
+        } else
+            if (theRowsCleared == 2) {
+                AudioPlayer.playSound("/resources/game-bonus.wav");
+            } else {
+                // play FAH sound for 3 or more blocks cleared
+                AudioPlayer.playSound("/resources/fah.wav");
+            }
+
+    }
 
 }

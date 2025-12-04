@@ -2,16 +2,17 @@ package view;
 
 //Global Game Constants
 //import static view.GlobalConst.LOGGER;
+import static style.TetrisSizes.P10;
+import static style.TetrisSizes.P5;
 import static view.GlobalConst.LOGGER;
-
 
 import edu.uw.tcss.model.GameControls;
 import edu.uw.tcss.model.GameEvent;
 import edu.uw.tcss.model.PropertyChangeEnabledGameControls;
 import edu.uw.tcss.model.TetrisGame;
 import java.awt.BorderLayout;
-import java.awt.Dimension;
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Toolkit;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
@@ -22,6 +23,7 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.Timer;
+import javax.swing.border.EmptyBorder;
 
 /**
  * Graphical user interface for the tetris game. Holds and manages
@@ -91,7 +93,7 @@ public class TetrisGui extends JPanel
      *      the same place. This is where we should instantiate our Model and add it to the
      *      controller and view.
      */
-    public static void startGame() {
+    public static void launchGui() {
         final JFrame frame = new JFrame("Group 4 Tetris Game");
 
         final PropertyChangeEnabledGameControls game = new TetrisGame();
@@ -138,7 +140,12 @@ public class TetrisGui extends JPanel
      * Set up the layout for this component.
      */
     private void setupLayout() {
-        add(myBoardComponent, BorderLayout.WEST);
+        // wrapper to add padding to the game board.
+        final JPanel gameBoardWrapper = new JPanel(new BorderLayout());
+        gameBoardWrapper.setBorder(new EmptyBorder(P10, P10, P10, P5));
+        gameBoardWrapper.add(myBoardComponent, BorderLayout.CENTER);
+
+        add(gameBoardWrapper, BorderLayout.WEST);
         add(mySidePanel, BorderLayout.EAST);
     }
 
@@ -153,7 +160,8 @@ public class TetrisGui extends JPanel
                                 "Game Over!");
                     myBoardComponent.setBackground(Color.PINK);
                 }
-                case RUNNING, WORRY, PANIC -> { // Changes background color when entering WORRY and PANIC states.
+                case RUNNING, WORRY, PANIC -> {
+                    // Changes background color when entering WORRY and PANIC states.
                     myTimer.start();
                     if (event.newState() == GameControls.GameState.WORRY) {
                         myBoardComponent.setBackground(Color.darkGray); // placeholder color
