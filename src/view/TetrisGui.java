@@ -4,14 +4,12 @@ package view;
 //import static view.GlobalConst.LOGGER;
 import static style.TetrisSizes.P10;
 import static style.TetrisSizes.P5;
-import static view.GlobalConst.LOGGER;
+//import static view.GlobalConst.LOGGER;
 
-import edu.uw.tcss.model.GameControls;
 import edu.uw.tcss.model.GameEvent;
 import edu.uw.tcss.model.PropertyChangeEnabledGameControls;
 import edu.uw.tcss.model.TetrisGame;
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 import java.awt.event.KeyAdapter;
@@ -24,6 +22,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.Timer;
 import javax.swing.border.EmptyBorder;
+import util.AudioPlayer;
 
 /**
  * Graphical user interface for the tetris game. Holds and manages
@@ -125,10 +124,8 @@ public class TetrisGui extends JPanel
         timer.start();
     }
 
-
     /**
      * Add Listeners to subcomponents here.
-     * Allow printEventChanges to subscribe to event changes.
      */
     private void addListeners() {
         myGame.addPropertyChangeListener(myBoardComponent);
@@ -153,28 +150,25 @@ public class TetrisGui extends JPanel
     public void propertyChange(final PropertyChangeEvent theEvent) {
         if (theEvent.getNewValue() instanceof final GameEvent.GameStateChanged event) {
             switch (event.newState()) {
-                case NEW -> LOGGER.info("State: New");
                 case PAUSED -> myTimer.stop();
-                case OVER -> {
-                    JOptionPane.showMessageDialog(JOptionPane.getFrameForComponent(this),
-                                "Game Over!");
-                    myBoardComponent.setBackground(Color.PINK);
-                }
-                case RUNNING, WORRY, PANIC -> {
-                    // Changes background color when entering WORRY and PANIC states.
-                    myTimer.start();
-                    if (event.newState() == GameControls.GameState.WORRY) {
-                        myBoardComponent.setBackground(Color.darkGray); // placeholder color
-                    } else if (event.newState() == GameControls.GameState.PANIC) {
-                        myBoardComponent.setBackground(Color.black); // placeholder color
-                    } else {
-                        myBoardComponent.setBackground(Color.PINK);
-                    }
-                }
+                case OVER -> handleGameOver();
+                case RUNNING -> myTimer.start();
                 default -> { }
 
             }
         }
+    }
+
+    /**
+     * Handle Game over event.
+     */
+    private void handleGameOver() {
+        // show the game over dialog.
+        JOptionPane.showMessageDialog(JOptionPane.getFrameForComponent(this),
+                "Game Over!");
+
+        // stop the timer
+        myTimer.stop();
     }
 
 
@@ -190,7 +184,10 @@ public class TetrisGui extends JPanel
                 case KeyEvent.VK_DOWN -> myGame.down();
                 case KeyEvent.VK_UP, KeyEvent.VK_X -> myGame.rotateCW();  // Multiple keys!
                 case KeyEvent.VK_Z -> myGame.rotateCCW();
-                case KeyEvent.VK_SPACE -> myGame.drop();
+                case KeyEvent.VK_SPACE -> {
+                    AudioPlayer.playSound("/resources/fah.wav");
+                    myGame.drop();
+                }
                 case KeyEvent.VK_P -> myGame.togglePause();
                 default -> { }
             }

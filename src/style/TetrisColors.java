@@ -80,6 +80,5 @@ public final class TetrisColors {
 
         theG2d.setPaint(paint);
         theG2d.fillRect(0, 0, theWidth, theHeight);
-        // ----------------------------------------
     }
 }

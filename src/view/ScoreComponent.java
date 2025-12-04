@@ -195,7 +195,7 @@ public class ScoreComponent extends JPanel
     private void setupLayout() {
         setPreferredSize(mySize);
         setBackground(Color.WHITE);
-        setBorder(BorderFactory.createLineBorder(Color.BLACK, BORDER_WIDTH));
+//        setBorder(BorderFactory.createLineBorder(Color.BLACK, BORDER_WIDTH));
     }
 
     /**

@@ -35,6 +35,18 @@ import java.util.stream.Collectors;
 public interface GameControls {
 
     /**
+     * Make checkstyle happy to avoid magic string literals.
+     */
+    String RIGHT_BRACKET = " ) ";
+
+    /**
+     * Make checkstyle happy to avoid magic string literals.
+     */
+    String COMMA = ", ";
+
+
+
+    /**
      * Places the game in <code>GameState.NEW</code> followed by
      * placing the game into <code>GameState.RUNNING</code>.
      * This method must be called before the first game
@@ -141,9 +153,9 @@ public interface GameControls {
 
     /**
      * Enables or disables Panic Mode for the game.
-     * @param enabled true to enable Panic Mode, false to disable
+     * @param theEnabled true to enable Panic Mode, false to disable
      */
-    void setPanicModeEnabled(boolean enabled);
+    void setPanicModeEnabled(boolean theEnabled);
 
     /**
      * @return true if Panic Mode is enabled, false otherwise
@@ -168,7 +180,7 @@ public interface GameControls {
 
         @Override
         public String toString() {
-            return "new Point(" + x + ", " + y + ")";
+            return "new Point(" + x + COMMA + y + RIGHT_BRACKET;
         }
     }
 
@@ -192,7 +204,7 @@ public interface GameControls {
             return "new IndividualPiece(new Point[] {"
                     + Arrays.stream(location)
                             .map(Point::toString)
-                            .collect(Collectors.joining(", "))
+                            .collect(Collectors.joining(COMMA))
                     + "}, Block." + block + ")";
         }
     }
@@ -218,8 +230,8 @@ public interface GameControls {
                                 .map(b -> Optional.ofNullable(b)
                                         .map(block -> "Block." + block)
                                         .orElse("null"))
-                                .collect(Collectors.joining(", ", "\nnew Block[]{", "}")))
-                        .collect(Collectors.joining(", "))
+                                .collect(Collectors.joining(COMMA, "\nnew Block[]{", "}")))
+                        .collect(Collectors.joining(COMMA))
                     + "));";
         }
     }

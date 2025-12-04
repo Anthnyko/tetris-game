@@ -81,13 +81,19 @@ public class TetrisGame implements PropertyChangeEnabledGameControls {
     
     // Instance fields
 
-    // Width of the game board.
+    /**
+     * Width of the game board.
+     */
     private final int myWidth;
 
-    // Height of the game board.
+    /**
+     * Height of the game board.
+     */
     private final int myHeight;
 
-    // The frozen blocks on the board.
+    /**
+     * The frozen blocks.
+     */
     private final List<Block[]> myFrozenBlocks;
 
      // Piece that is next to play.
@@ -867,11 +873,8 @@ public class TetrisGame implements PropertyChangeEnabledGameControls {
 
     private void updateGameState() {
         GameState newState = GameState.RUNNING;
-        if (myState == GameState.OVER) {
-            return;
-        }
 
-        if (panicModeEnabled) {
+        if (panicModeEnabled && myState != GameState.OVER) {
             final int highest = getHighestFrozenBlockY();
             if (highest != -1) {
                 final int half = myHeight / 2;
