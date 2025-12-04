@@ -16,7 +16,7 @@ import style.TetrisSizes;
  * Utility class to centralize game rendering logic.
  * @version 1.1
  */
-public final class Util {
+public final class  Util {
     /**
      * The number of columns in the Tetris Board.
      */
