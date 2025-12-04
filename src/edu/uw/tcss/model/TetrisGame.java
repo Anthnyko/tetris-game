@@ -862,7 +862,7 @@ public class TetrisGame implements PropertyChangeEnabledGameControls {
     private int getHighestFrozenBlockY() {
         int highest = -1; // -1 means no frozen blocks yet
         for (int row = 0; row < myHeight; row++) {
-            for (Block b : myFrozenBlocks.get(row)) {
+            for (final Block b : myFrozenBlocks.get(row)) {
                 if (b != null) {
                     highest = Math.max(highest, row);
                 }
