@@ -874,7 +874,9 @@ public class TetrisGame implements PropertyChangeEnabledGameControls {
     private void updateGameState() {
         GameState newState = GameState.RUNNING;
 
-        if (panicModeEnabled && myState != GameState.OVER) {
+        if (myState == GameState.OVER) {
+            newState = GameState.OVER;
+        } else if (panicModeEnabled) {
             final int highest = getHighestFrozenBlockY();
             if (highest != -1) {
                 final int half = myHeight / 2;
