@@ -12,7 +12,6 @@ import java.awt.RenderingHints;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import javax.swing.JPanel;
-
 import style.TetrisColors;
 import style.TetrisSizes;
 import util.Util;
