@@ -1,6 +1,5 @@
 package view;
 
-import static style.Font.F20;
 import static style.Font.F18;
 import static style.Font.F16;
 import static style.Font.F24;
@@ -204,31 +203,38 @@ public class ScoreComponent extends JPanel
         g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
                 RenderingHints.VALUE_ANTIALIAS_ON);
 
-        // Draw score label and value
-        g2d.setFont(new Font(Font.SANS_SERIF, Font.BOLD, F20));
-        g2d.setColor(Color.BLACK);
-        g2d.drawString("SCORE", TEXT_X, SCORE_LABEL_Y);
+        // Gradient background
+        final Color top = new Color(20, 20, 20);
+        final Color bottom = new Color(50, 50, 50);
+        g2d.setPaint(new java.awt.GradientPaint(0, 0, top, 0, getHeight(), bottom));
+        g2d.fillRect(0, 0, getWidth(), getHeight());
 
-        g2d.setFont(new Font(Font.SANS_SERIF, Font.BOLD, F24));
-        g2d.drawString(String.valueOf(myScore), TEXT_X, SCORE_VALUE_Y);
+        // Draw each line using helper
+        drawCenteredText(g2d, "SCORE", F24, SCORE_LABEL_Y);
+        drawCenteredText(g2d, String.valueOf(myScore), F24 + 8, SCORE_VALUE_Y);
+        drawCenteredText(g2d, "Level: " + myLevel, F18 + 6, LEVEL_Y);
+        drawCenteredText(g2d, "Lines: " + myLinesCleared, F16 + 6, LINES_CLEARED_Y);
 
-        // Draw level label and value
-        g2d.setFont(new Font(Font.SANS_SERIF, Font.BOLD, F18));
-        g2d.drawString("Level: " + myLevel, TEXT_X, LEVEL_Y);
-
-        // Draw lines cleared
-        g2d.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, F16));
-        g2d.drawString("Lines: " + myLinesCleared, TEXT_X, LINES_CLEARED_Y);
-
-        // FIX 2: Draw lines until next level
         final int linesToNextLevel = LINES_PER_LEVEL - (myLinesCleared % LINES_PER_LEVEL);
-        g2d.drawString("Next Level: " + linesToNextLevel + " lines",
-                TEXT_X, LINES_TO_NEXT_Y);
+        drawCenteredText(g2d, "Next Level: " + linesToNextLevel + " lines",
+                F16 + 6, LINES_TO_NEXT_Y);
+    }
+
+    /**
+     * Helper method to draw centered white text at a given Y position.
+     */
+    private void drawCenteredText(final Graphics2D g2d, final String text, final int fontSize, final int y) {
+        g2d.setFont(new Font(Font.SANS_SERIF, Font.BOLD, fontSize));
+        g2d.setColor(Color.WHITE);
+        final int textWidth = g2d.getFontMetrics().stringWidth(text);
+        final int x = (getWidth() - textWidth) / 2;
+        g2d.drawString(text, x, y);
     }
 
     private void setupLayout() {
         setPreferredSize(mySize);
-        setBackground(Color.WHITE);
+        setBackground(Color.BLACK); // fallback if gradient fails
+        setBorder(javax.swing.BorderFactory.createLineBorder(Color.BLACK, 2, true));
     }
 
     /**

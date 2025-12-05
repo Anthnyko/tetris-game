@@ -92,7 +92,7 @@ public class NextPieceComponent extends JPanel
         setOpaque(true);
         setPreferredSize(myDimension);
         setBackground(Color.BLUE);
-
+        setBorder(javax.swing.BorderFactory.createLineBorder(Color.BLACK, 2, true));
     }
 
 }
