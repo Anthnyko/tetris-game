@@ -12,9 +12,9 @@ import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 
 /**
- * An Audio Player for sound fx with static control for muting.
+ * An Audio Player for sound fx with static control for muting and looping background music.
  * @author chris Chun
- * @version 1.2
+ * @version 1.3
  */
 public final class AudioPlayer {
 
@@ -29,11 +29,14 @@ public final class AudioPlayer {
     private static boolean isMuted = false;
 
     /**
-     * A reference to the currently playing clip, or the last one started.
-     * For a simple mute button that stops all *new* sounds, this is sufficient.
-     * For complex looping music/background effects, a List<Clip> would be better.
+     * A reference to the currently playing clip (for one-off sound effects).
      */
     private static Clip activeClip;
+
+    /**
+     * Dedicated reference for the looping background music clip.
+     */
+    private static Clip myBackgroundMusicClip;
 
     private AudioPlayer() {
         super();
@@ -47,10 +50,20 @@ public final class AudioPlayer {
     public static void toggleMute() {
         isMuted = !isMuted;
 
-        // If muted, stop any currently active clip immediately.
-        if (isMuted && activeClip != null) {
-            activeClip.stop();
-            // Optional: You might want to rewind it: activeClip.setFramePosition(0);
+        // If muted, stop any currently active clips immediately.
+        if (isMuted) {
+            if (activeClip != null) {
+                activeClip.stop();
+            }
+            if (myBackgroundMusicClip != null) {
+                myBackgroundMusicClip.stop();
+            }
+        } else {
+            // If unmuted, restart the background music if it was previously playing.
+            if (myBackgroundMusicClip != null) {
+                myBackgroundMusicClip.setFramePosition(0); // Rewind to start
+                myBackgroundMusicClip.loop(Clip.LOOP_CONTINUOUSLY);
+            }
         }
 
         LOGGER.info("Audio Mute State: " + (isMuted ? "MUTED" : "UNMUTED"));
@@ -64,10 +77,66 @@ public final class AudioPlayer {
         return isMuted;
     }
 
-    //--- Playback Method (Modified) ---
+    //--- Background Music Control ---
+
+    /**
+     * Plays a sound file continuously in a loop for background music.
+     * This clip is managed separately from one-off sound effects.
+     * * @param theResourcePath relative path from src to the music file
+     */
+    public static void playBackgroundMusic(final String theResourcePath) {
+        // Stop any existing music first
+        stopBackgroundMusic();
+
+        if (isMuted) {
+            return;
+        }
+
+        try {
+            final InputStream is = AudioPlayer.class.getResourceAsStream(theResourcePath);
+            if (is != null) {
+                final AudioInputStream ais =
+                        AudioSystem.getAudioInputStream(new BufferedInputStream(is));
+
+                final Clip clip = AudioSystem.getClip();
+                clip.open(ais);
+
+                // IMPORTANT: Set the clip to loop indefinitely
+                clip.loop(Clip.LOOP_CONTINUOUSLY);
+
+                myBackgroundMusicClip = clip; // Store reference
+
+            } else {
+                LOGGER.warning("Music file not found in resources: " + theResourcePath);
+            }
+
+        } catch (final UnsupportedAudioFileException e) {
+            LOGGER.severe("Unsupported audio file format: " + theResourcePath
+                    + SEPERATOR + e.getMessage());
+        } catch (final IOException e) {
+            LOGGER.severe("Error reading audio file: " + theResourcePath
+                    + SEPERATOR + e.getMessage());
+        } catch (final LineUnavailableException e) {
+            LOGGER.severe("Audio line unavailable: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Stops and closes the background music clip.
+     */
+    public static void stopBackgroundMusic() {
+        if (myBackgroundMusicClip != null) {
+            myBackgroundMusicClip.stop();
+            myBackgroundMusicClip.close();
+            myBackgroundMusicClip = null;
+        }
+    }
+
+    //--- Playback Method for Sound Effects ---
 
     /**
      * Plays a sound file from the classpath resources only if the audio is not muted.
+     * This is for one-off sound effects (like line clears or drops).
      *
      * @param theResourcePath relative path from src to audio file
      */
@@ -77,10 +146,8 @@ public final class AudioPlayer {
             return;
         }
 
-        // Stop the previously active clip (optional, but good for single-sound-at-a-time effects)
-        if (activeClip != null && activeClip.isRunning()) {
-            activeClip.stop();
-        }
+        // Sound effects do not need to stop the previously active one-off clip,
+        // as they are typically short and can overlap. We only need to ensure the clip reference is updated.
 
         try {
             // Load from classpath instead of file system
@@ -89,11 +156,12 @@ public final class AudioPlayer {
                 final AudioInputStream ais =
                         AudioSystem.getAudioInputStream(new BufferedInputStream(is));
 
-                // Get a new clip, open it, and set it as the active clip.
+                // Get a new clip, open it, and start it. We don't need to close it,
+                // the JVM will garbage collect short-lived clips eventually.
                 final Clip clip = AudioSystem.getClip();
                 clip.open(ais);
                 clip.start();
-                activeClip = clip; // Store the reference to control it later
+                activeClip = clip; // Store the reference (mainly for potential immediate mute)
 
             } else {
                 LOGGER.warning("Sound file not found in resources: " + theResourcePath);

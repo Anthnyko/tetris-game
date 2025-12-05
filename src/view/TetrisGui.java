@@ -77,7 +77,7 @@ public class TetrisGui extends JPanel
         super(new BorderLayout());
         myGame = theGameControls;
         myBoardComponent = new TetrisBoardComponent();
-        mySidePanel = new  SidePanelComponent(theGameControls);
+        mySidePanel = new  SidePanelComponent(theGameControls, theTimer);
         myTimer = theTimer;
         setupLayout();
         addListeners();
@@ -152,7 +152,10 @@ public class TetrisGui extends JPanel
             switch (event.newState()) {
                 case PAUSED -> myTimer.stop();
                 case OVER -> handleGameOver();
-                case RUNNING -> myTimer.start();
+                case RUNNING -> {
+                    AudioPlayer.playBackgroundMusic("/resources/background-music.wav");
+                    myTimer.start();
+                }
                 default -> { }
             }
         }
@@ -163,7 +166,7 @@ public class TetrisGui extends JPanel
      */
     private void handleGameOver() {
         // show the game over dialog.
-
+        AudioPlayer.playSound("/resources/game-over.wav");
         JOptionPane.showMessageDialog(JOptionPane.getFrameForComponent(this),
                 "Game Over!");
         myTimer.stop();

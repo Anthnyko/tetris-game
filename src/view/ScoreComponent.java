@@ -5,6 +5,7 @@ import static style.Font.F18;
 import static style.Font.F16;
 import static style.Font.F24;
 
+import edu.uw.tcss.model.GameControls.GameState;
 import edu.uw.tcss.model.GameEvent;
 import edu.uw.tcss.model.PropertyChangeEnabledGameControls;
 import java.awt.Color;
@@ -16,6 +17,7 @@ import java.awt.RenderingHints;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import javax.swing.JPanel;
+import javax.swing.Timer;
 import style.TetrisSizes;
 
 
@@ -27,6 +29,15 @@ import style.TetrisSizes;
  */
 public class ScoreComponent extends JPanel
         implements PropertyChangeListener {
+    /**
+     * Time delay increments
+     */
+    private static final int[] STANDARD_DELAYS = {
+        800, 717, 633, 550, 467, 383, 300, 217, 183, // Levels 1-9
+        167, 150, 133, 117, 100, 83, 83, 83, 83, 83, // Levels 10-19
+        50, 50, 50, 50, 50, 50, 50, 50, 50, 50,     // Levels 20-29
+        17 // Max Speed for Level 30+
+    };
 
     // Scoring constants
     /** Points added every time a piece freezes (Rule 1). */
@@ -73,6 +84,11 @@ public class ScoreComponent extends JPanel
     /** Y position for lines to next level. */
     private static final int LINES_TO_NEXT_Y = 140;
 
+    /**
+     * Game Timer to speed up game play.
+     */
+    private final Timer myGameTimer;
+
 
     /**
      * Dimensions of tetris board.
@@ -95,14 +111,21 @@ public class ScoreComponent extends JPanel
     private int myLinesCleared;
 
     /**
+     * Boolean flag for when to add frozen block score.
+     */
+    private boolean myNewGame;
+
+    /**
      * Constructs a ScoreComponent.
      * @param theControls prop change enabled controls
      */
-    public ScoreComponent(final PropertyChangeEnabledGameControls theControls) {
+    public ScoreComponent(final PropertyChangeEnabledGameControls theControls,
+                          final Timer theTimer) {
         super();
         myScore = 0;
         myLevel = 1;
         myLinesCleared = 0;
+        myGameTimer = theTimer;
         setupLayout();
     }
 
@@ -116,12 +139,17 @@ public class ScoreComponent extends JPanel
                 }
                 // FIX 1: Add score when a piece freezes (lands)
                 case final GameEvent.FrozenBlocksChanged e -> {
-                    myScore += PIECE_FREEZE_POINTS;
-                    repaint();
+                    if (!myNewGame) {
+                        myScore += PIECE_FREEZE_POINTS;
+                        repaint();
+                    } else {
+                        myNewGame = false;
+                    }
                 }
                 case final GameEvent.GameStateChanged e -> {
-                    if (e.newState() == edu.uw.tcss.model.GameControls.GameState.NEW) {
+                    if (e.newState() == GameState.NEW) {
                         resetScore();
+                        myNewGame = true;
                         repaint();
                     }
                 }
@@ -153,6 +181,7 @@ public class ScoreComponent extends JPanel
         final int newLevel = (myLinesCleared / LINES_PER_LEVEL) + 1;
         if (newLevel > myLevel) {
             myLevel = newLevel;
+            updateGameSpeed();
         }
     }
 
@@ -224,5 +253,14 @@ public class ScoreComponent extends JPanel
      */
     public int getLinesCleared() {
         return myLinesCleared;
+    }
+
+    /**
+     * Calculates the new delay based on the current level and updates the game timer.
+     */
+    private void updateGameSpeed() {
+        final int delayIndex = Math.min(myLevel - 1, STANDARD_DELAYS.length - 1);
+        final int newDelay = STANDARD_DELAYS[delayIndex];
+        myGameTimer.setDelay(newDelay);
     }
 }

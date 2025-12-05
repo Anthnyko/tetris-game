@@ -3,12 +3,14 @@ package view;
 import static style.TetrisSizes.P10;
 import static style.TetrisSizes.P5;
 
+
 import edu.uw.tcss.model.PropertyChangeEnabledGameControls;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import javax.swing.JPanel;
+import javax.swing.Timer;
 import javax.swing.border.EmptyBorder;
-import  style.TetrisSizes;
+import style.TetrisSizes;
 
 /**
  * @author Chris Chun
@@ -37,13 +39,15 @@ public class SidePanelComponent extends JPanel {
      */
     private final Dimension mySize =  TetrisSizes.SIDE_PANEL_SIZE;
 
+
     /**
      *
      * @param theGameControls game model context.
      */
-    public SidePanelComponent(final PropertyChangeEnabledGameControls theGameControls) {
+    public SidePanelComponent(final PropertyChangeEnabledGameControls theGameControls,
+                              final Timer theGameTimer) {
         super(new BorderLayout());
-        myScoreComponent = new ScoreComponent(theGameControls);
+        myScoreComponent = new ScoreComponent(theGameControls, theGameTimer);
         myNextPieceComponent = new NextPieceComponent(theGameControls);
         theGameControls.addPropertyChangeListener(myScoreComponent);
         setupLayout();
