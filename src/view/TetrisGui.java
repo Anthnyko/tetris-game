@@ -154,7 +154,6 @@ public class TetrisGui extends JPanel
                 case OVER -> handleGameOver();
                 case RUNNING -> myTimer.start();
                 default -> { }
-
             }
         }
     }
@@ -164,10 +163,9 @@ public class TetrisGui extends JPanel
      */
     private void handleGameOver() {
         // show the game over dialog.
+
         JOptionPane.showMessageDialog(JOptionPane.getFrameForComponent(this),
                 "Game Over!");
-
-        // stop the timer
         myTimer.stop();
     }
 

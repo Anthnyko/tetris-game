@@ -64,6 +64,9 @@ import java.util.List;
  */
 public class TetrisGame implements PropertyChangeEnabledGameControls {
 
+    /**
+     * Maintain instance count to only allow one instance of the game.
+     */
     private static int instance_count;
 
     // Class constants
@@ -96,17 +99,25 @@ public class TetrisGame implements PropertyChangeEnabledGameControls {
      */
     private final List<Block[]> myFrozenBlocks;
 
-     // Piece that is next to play.
+    /**
+     * Piece that is next to play.
+     */
     private TetrisPiece myNextPiece;
 
-    // Piece that is currently movable.
+    /**
+     * Piece that is currently movable.
+     */
     private MovableTetrisPiece myCurrentPiece;
 
-    // The current GameState
+    /**
+     * The current GameState
+     */
     private GameState myState;
 
-    // Panic Mode state.
-    private boolean panicModeEnabled = false;
+    /**
+     * Panic Mode state.
+     */
+    private boolean myPanicModeEnabled;
 
     /**
      * A flag to indicate when moving a piece down is part of a drop operation.
@@ -115,7 +126,9 @@ public class TetrisGame implements PropertyChangeEnabledGameControls {
      */
     private boolean myDrop;
 
-    // In support of the PCL Framework
+    /**
+     * In support of the PCL Framework
+     */
     private final PropertyChangeSupport myPcs;
     
     // Constructors
@@ -570,11 +583,11 @@ public class TetrisGame implements PropertyChangeEnabledGameControls {
 
     /**
      * Enables or disables Panic Mode for this game.
-     * @param enabled true to enable Panic Mode, false to disable
+     * @param theEnabled true to enable Panic Mode, false to disable
      */
     @Override
-    public void setPanicModeEnabled(final boolean enabled) {
-        panicModeEnabled = enabled;
+    public void setPanicModeEnabled(final boolean theEnabled) {
+        myPanicModeEnabled = theEnabled;
     }
 
     /**
@@ -582,7 +595,7 @@ public class TetrisGame implements PropertyChangeEnabledGameControls {
      */
     @Override
     public boolean isPanicModeEnabled() {
-        return panicModeEnabled;
+        return myPanicModeEnabled;
     }
 
     /**
@@ -862,7 +875,7 @@ public class TetrisGame implements PropertyChangeEnabledGameControls {
     private int getHighestFrozenBlockY() {
         int highest = -1; // -1 means no frozen blocks yet
         for (int row = 0; row < myHeight; row++) {
-            for (Block b : myFrozenBlocks.get(row)) {
+            for (final Block b : myFrozenBlocks.get(row)) {
                 if (b != null) {
                     highest = Math.max(highest, row);
                 }
@@ -872,22 +885,24 @@ public class TetrisGame implements PropertyChangeEnabledGameControls {
     }
 
     private void updateGameState() {
-        GameState newState = GameState.RUNNING;
+        if (myState != GameState.OVER) {
+            GameState newState = GameState.RUNNING;
+            if (myPanicModeEnabled) {
+                final int highest = getHighestFrozenBlockY();
+                if (highest != -1) {
+                    final int half = myHeight / 2;
+                    final int threeQuarters = (myHeight * 3) / 4;
 
-        if (panicModeEnabled && myState != GameState.OVER) {
-            final int highest = getHighestFrozenBlockY();
-            if (highest != -1) {
-                final int half = myHeight / 2;
-                final int threeQuarters = (myHeight * 3) / 4;
-
-                if (highest >= threeQuarters) {
-                    newState = GameState.PANIC;
-                } else if (highest >= half) {
-                    newState = GameState.WORRY;
+                    if (highest >= threeQuarters) {
+                        newState = GameState.PANIC;
+                    } else if (highest >= half) {
+                        newState = GameState.WORRY;
+                    }
                 }
             }
-        }
-        setGameState(newState);
-    }
+            setGameState(newState);
 
+        }
+
+    }
 }

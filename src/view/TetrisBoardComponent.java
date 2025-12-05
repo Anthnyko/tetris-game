@@ -130,8 +130,6 @@ public class TetrisBoardComponent extends JPanel
 
 
 
-
-
     /**
      *
      * @param theEvent a game state change event.

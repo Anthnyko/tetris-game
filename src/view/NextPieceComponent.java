@@ -12,6 +12,8 @@ import java.awt.RenderingHints;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import javax.swing.JPanel;
+
+import style.TetrisColors;
 import style.TetrisSizes;
 import util.Util;
 
@@ -80,7 +82,7 @@ public class NextPieceComponent extends JPanel
 
         g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
                 RenderingHints.VALUE_ANTIALIAS_ON);
-
+        TetrisColors.paintBackground(g2d, getWidth(), getHeight());
         Util.drawCenteredPiece(g2d, myPiece, getWidth(), getHeight());
     }
 
