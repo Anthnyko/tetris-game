@@ -187,6 +187,7 @@ public class TetrisGui extends JPanel
                     myGame.drop();
                 }
                 case KeyEvent.VK_P -> myGame.togglePause();
+                case KeyEvent.VK_M ->  AudioPlayer.toggleMute();
                 default -> { }
             }
         }
