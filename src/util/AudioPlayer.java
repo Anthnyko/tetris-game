@@ -27,7 +27,7 @@ public final class AudioPlayer {
     /**
      * Tracks the current mute status of the audio player.
      */
-    private static boolean isMuted = false;
+    private static boolean isMuted;
 
     /**
      * A reference to the currently playing clip (for one-off sound effects).
@@ -38,7 +38,9 @@ public final class AudioPlayer {
      * Dedicated reference for the looping background music clip.
      */
     private static Clip myBackgroundMusicClip;
-
+    /**
+     *
+     */
     private boolean isLooped = false;
 
 

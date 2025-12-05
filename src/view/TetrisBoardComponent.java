@@ -93,6 +93,7 @@ public class TetrisBoardComponent extends JPanel
         setOpaque(true);
         setPreferredSize(SIZE);
         setBackground(Color.PINK); // default color before gradient repaint
+        setBorder(javax.swing.BorderFactory.createLineBorder(Color.BLACK, 2, true));
         repaint();
     }
 

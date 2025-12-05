@@ -179,11 +179,19 @@ public class TetrisGui extends JPanel
         myTimer.stop();
     }
 
+    /**
+     * Handles Pause popup.
+     */
     private void handlePause() {
+        JOptionPane.showMessageDialog(
+                JOptionPane.getFrameForComponent(this),
+                "PAUSED"
+        );
         AudioPlayer.playSound("/resources/pause_sound.wav");
         myTimer.stop();
         myBGM.stopBGM();
     }
+
 
     private void handleRun() {
         if (!myBGM.isMuted()) {
