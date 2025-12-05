@@ -190,6 +190,7 @@ public class ScoreComponent extends JPanel
         // Draw lines cleared
         g2d.setFont(new Font(FONT_FAMILY, Font.PLAIN, LINES_FONT_SIZE));
         g2d.drawString("Lines: " + myLinesCleared, TEXT_X, LINES_Y);
+
     }
 
     private void setupLayout() {

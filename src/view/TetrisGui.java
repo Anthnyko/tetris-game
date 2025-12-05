@@ -64,6 +64,11 @@ public class TetrisGui extends JPanel
      */
     private final PropertyChangeEnabledGameControls myGame;
 
+    /**
+     *
+     */
+    private final AudioPlayer myBGM = new AudioPlayer("/resources/tetris_bgm1.wav", true);
+
 
 
     /**
@@ -150,9 +155,9 @@ public class TetrisGui extends JPanel
     public void propertyChange(final PropertyChangeEvent theEvent) {
         if (theEvent.getNewValue() instanceof final GameEvent.GameStateChanged event) {
             switch (event.newState()) {
-                case PAUSED -> myTimer.stop();
+                case PAUSED -> handlePause();
                 case OVER -> handleGameOver();
-                case RUNNING -> myTimer.start();
+                case RUNNING -> handleRun();
                 default -> { }
 
             }
@@ -163,12 +168,26 @@ public class TetrisGui extends JPanel
      * Handle Game over event.
      */
     private void handleGameOver() {
+        myBGM.stopBGM();
+        AudioPlayer.playSound("/resources/game_over.wav");
+
         // show the game over dialog.
         JOptionPane.showMessageDialog(JOptionPane.getFrameForComponent(this),
                 "Game Over!");
 
         // stop the timer
         myTimer.stop();
+    }
+
+    private void handlePause() {
+        AudioPlayer.playSound("/resources/pause_sound.wav");
+        myTimer.stop();
+        myBGM.stopBGM();
+    }
+
+    private void handleRun() {
+        myTimer.start();
+        myBGM.loopBGM();
     }
 
 
