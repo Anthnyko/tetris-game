@@ -186,8 +186,10 @@ public class TetrisGui extends JPanel
     }
 
     private void handleRun() {
+        if (!myBGM.isMuted()) {
+            myBGM.loopBGM();
+        }
         myTimer.start();
-        myBGM.loopBGM();
     }
 
 

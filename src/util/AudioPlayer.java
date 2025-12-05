@@ -39,8 +39,7 @@ public final class AudioPlayer {
      */
     private static Clip myBackgroundMusicClip;
 
-    private static Clip bgmClip;
-    private boolean loop = false;
+    private boolean isLooped = false;
 
 
     private AudioPlayer() {
@@ -54,9 +53,9 @@ public final class AudioPlayer {
             if (is != null) {
                 final AudioInputStream ais =
                         AudioSystem.getAudioInputStream(new BufferedInputStream(is));
-                bgmClip = AudioSystem.getClip();
-                bgmClip.open(ais);
-                loop = theLoop;
+                myBackgroundMusicClip = AudioSystem.getClip();
+                myBackgroundMusicClip.open(ais);
+                isLooped = theLoop;
             } else {
                 LOGGER.warning("Sound file not found in resources: " + theResourcePath);
             }
@@ -211,12 +210,12 @@ public final class AudioPlayer {
 
 
     public void loopBGM() {
-        bgmClip.start();
-        bgmClip.loop(Clip.LOOP_CONTINUOUSLY);
+        myBackgroundMusicClip.start();
+        myBackgroundMusicClip.loop(Clip.LOOP_CONTINUOUSLY);
     }
 
     public void stopBGM() {
-        bgmClip.stop();
+        myBackgroundMusicClip.stop();
     }
 
 }
