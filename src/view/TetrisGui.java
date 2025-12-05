@@ -150,7 +150,10 @@ public class TetrisGui extends JPanel
     public void propertyChange(final PropertyChangeEvent theEvent) {
         if (theEvent.getNewValue() instanceof final GameEvent.GameStateChanged event) {
             switch (event.newState()) {
-                case PAUSED -> myTimer.stop();
+                case PAUSED -> {
+                    myTimer.stop();
+                    handlePause();
+                }
                 case OVER -> handleGameOver();
                 case RUNNING -> myTimer.start();
                 default -> { }
@@ -167,6 +170,16 @@ public class TetrisGui extends JPanel
         JOptionPane.showMessageDialog(JOptionPane.getFrameForComponent(this),
                 "Game Over!");
         myTimer.stop();
+    }
+
+    /**
+     * Handles Pause popup.
+     */
+    private void handlePause() {
+        JOptionPane.showMessageDialog(
+                JOptionPane.getFrameForComponent(this),
+                "PAUSED"
+        );
     }
 
 
