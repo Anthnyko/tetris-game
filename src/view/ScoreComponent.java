@@ -1,5 +1,10 @@
 package view;
 
+import static style.Font.F20;
+import static style.Font.F18;
+import static style.Font.F16;
+import static style.Font.F24;
+
 import edu.uw.tcss.model.GameEvent;
 import edu.uw.tcss.model.PropertyChangeEnabledGameControls;
 import java.awt.Color;
@@ -10,20 +15,23 @@ import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
-import javax.swing.BorderFactory;
 import javax.swing.JPanel;
 import style.TetrisSizes;
+
 
 /**
  * <p>This tetris component is in charge of displaying the score to the player.</p>
  * @author Luke Frace
  * @author Chris Chun
- * @version 1.1
+ * @version 1.2
  */
 public class ScoreComponent extends JPanel
         implements PropertyChangeListener {
 
     // Scoring constants
+    /** Points added every time a piece freezes (Rule 1). */
+    private static final int PIECE_FREEZE_POINTS = 4;
+
     /** Points for clearing 1 line. */
     private static final int SINGLE_LINE_POINTS = 40;
 
@@ -45,21 +53,7 @@ public class ScoreComponent extends JPanel
     /** Number of lines needed to level up. */
     private static final int LINES_PER_LEVEL = 10;
 
-    // Display constants
-    /** Font family for display. */
-    private static final String FONT_FAMILY = "Arial";
-
-    /** Font size for labels. */
-    private static final int LABEL_FONT_SIZE = 20;
-
-    /** Font size for score display. */
-    private static final int SCORE_FONT_SIZE = 24;
-
-    /** Font size for level display. */
-    private static final int LEVEL_FONT_SIZE = 18;
-
-    /** Font size for lines display. */
-    private static final int LINES_FONT_SIZE = 16;
+    // font positions
 
     /** X position for text. */
     private static final int TEXT_X = 10;
@@ -73,11 +67,12 @@ public class ScoreComponent extends JPanel
     /** Y position for level. */
     private static final int LEVEL_Y = 90;
 
-    /** Y position for lines. */
-    private static final int LINES_Y = 115;
+    /** Y position for lines cleared. */
+    private static final int LINES_CLEARED_Y = 115;
 
-    /** Border thickness. */
-    private static final int BORDER_WIDTH = 2;
+    /** Y position for lines to next level. */
+    private static final int LINES_TO_NEXT_Y = 140;
+
 
     /**
      * Dimensions of tetris board.
@@ -117,6 +112,11 @@ public class ScoreComponent extends JPanel
             switch (event) {
                 case final GameEvent.RowsCleared e -> {
                     updateScore(e.count());
+                    repaint();
+                }
+                // FIX 1: Add score when a piece freezes (lands)
+                case final GameEvent.FrozenBlocksChanged e -> {
+                    myScore += PIECE_FREEZE_POINTS;
                     repaint();
                 }
                 case final GameEvent.GameStateChanged e -> {
@@ -176,26 +176,30 @@ public class ScoreComponent extends JPanel
                 RenderingHints.VALUE_ANTIALIAS_ON);
 
         // Draw score label and value
-        g2d.setFont(new Font(FONT_FAMILY, Font.BOLD, LABEL_FONT_SIZE));
+        g2d.setFont(new Font(Font.SANS_SERIF, Font.BOLD, F20));
         g2d.setColor(Color.BLACK);
         g2d.drawString("SCORE", TEXT_X, SCORE_LABEL_Y);
 
-        g2d.setFont(new Font(FONT_FAMILY, Font.BOLD, SCORE_FONT_SIZE));
+        g2d.setFont(new Font(Font.SANS_SERIF, Font.BOLD, F24));
         g2d.drawString(String.valueOf(myScore), TEXT_X, SCORE_VALUE_Y);
 
         // Draw level label and value
-        g2d.setFont(new Font(FONT_FAMILY, Font.BOLD, LEVEL_FONT_SIZE));
+        g2d.setFont(new Font(Font.SANS_SERIF, Font.BOLD, F18));
         g2d.drawString("Level: " + myLevel, TEXT_X, LEVEL_Y);
 
         // Draw lines cleared
-        g2d.setFont(new Font(FONT_FAMILY, Font.PLAIN, LINES_FONT_SIZE));
-        g2d.drawString("Lines: " + myLinesCleared, TEXT_X, LINES_Y);
+        g2d.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, F16));
+        g2d.drawString("Lines: " + myLinesCleared, TEXT_X, LINES_CLEARED_Y);
+
+        // FIX 2: Draw lines until next level
+        final int linesToNextLevel = LINES_PER_LEVEL - (myLinesCleared % LINES_PER_LEVEL);
+        g2d.drawString("Next Level: " + linesToNextLevel + " lines",
+                TEXT_X, LINES_TO_NEXT_Y);
     }
 
     private void setupLayout() {
         setPreferredSize(mySize);
         setBackground(Color.WHITE);
-//        setBorder(BorderFactory.createLineBorder(Color.BLACK, BORDER_WIDTH));
     }
 
     /**

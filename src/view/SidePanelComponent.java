@@ -60,15 +60,17 @@ public class SidePanelComponent extends JPanel {
 
     private  void setupLayout() {
 
-        // add 10 px padding the next piece component
+        // add padding the next piece component
         final JPanel nextPieceWrapper  = new JPanel(new BorderLayout());
         nextPieceWrapper.setBorder(new EmptyBorder(P10, P5, P5, P10));
         nextPieceWrapper.add(myNextPieceComponent, BorderLayout.CENTER);
 
-        // add 10px padding to score component
+        // add padding to score component
         final JPanel scoreWrapper  = new JPanel(new BorderLayout());
         scoreWrapper.setBorder(new EmptyBorder(P5, P5, P10, P10));
-        scoreWrapper.add(myScoreComponent, BorderLayout.CENTER);
+
+        scoreWrapper.add(myScoreComponent, BorderLayout.SOUTH);
+        scoreWrapper.add(new InstructionsComponent(), BorderLayout.NORTH);
 
         add(nextPieceWrapper, BorderLayout.NORTH);
         add(scoreWrapper, BorderLayout.SOUTH);

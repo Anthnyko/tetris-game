@@ -86,7 +86,6 @@ public class NextPieceComponent extends JPanel
         Util.drawCenteredPiece(g2d, myPiece, getWidth(), getHeight());
     }
 
-
     /**
      * Set up this components' layout.
      */
