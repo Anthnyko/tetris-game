@@ -1,8 +1,6 @@
 package view;
 
 import edu.uw.tcss.model.PropertyChangeEnabledGameControls;
-import util.AudioPlayer;
-
 import java.awt.event.WindowEvent;
 import javax.swing.JCheckBoxMenuItem;
 import javax.swing.JFrame;

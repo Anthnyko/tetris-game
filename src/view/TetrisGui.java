@@ -64,12 +64,6 @@ public class TetrisGui extends JPanel
      */
     private final PropertyChangeEnabledGameControls myGame;
 
-    /**
-     *
-     */
-    private final AudioPlayer myBGM = new AudioPlayer("/resources/tetris_bgm1.wav", true);
-
-
 
     /**
      * Container Class that houses all the subcomponents of
@@ -168,7 +162,8 @@ public class TetrisGui extends JPanel
      * Handle Game over event.
      */
     private void handleGameOver() {
-        myBGM.stopBGM();
+//        myBGM.stopBGM();
+        AudioPlayer.stopBackgroundMusic();
         AudioPlayer.playSound("/resources/game_over.wav");
 
         // show the game over dialog.
@@ -183,20 +178,17 @@ public class TetrisGui extends JPanel
      * Handles Pause popup.
      */
     private void handlePause() {
+        AudioPlayer.stopBackgroundMusic();
+        myTimer.stop();
         JOptionPane.showMessageDialog(
                 JOptionPane.getFrameForComponent(this),
-                "PAUSED"
+                "PAUSED, click Ok then P-key to resume"
         );
-        AudioPlayer.playSound("/resources/pause_sound.wav");
-        myTimer.stop();
-        myBGM.stopBGM();
     }
 
 
     private void handleRun() {
-        if (!myBGM.isMuted()) {
-            myBGM.loopBGM();
-        }
+        AudioPlayer.playBackgroundMusic("/resources/tetris_bgm1.wav");
         myTimer.start();
     }
 
