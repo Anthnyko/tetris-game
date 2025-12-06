@@ -1,7 +1,6 @@
 package view;
 
 import static style.Font.F24;
-import static style.Font.F32;
 import static style.Font.F34;
 
 import edu.uw.tcss.model.GameControls.GameState;
@@ -213,11 +212,11 @@ public class ScoreComponent extends JPanel
         drawCenteredText(g2d, "SCORE", F24, SCORE_LABEL_Y);
         drawCenteredText(g2d, String.valueOf(myScore), F34, SCORE_VALUE_Y);
         drawCenteredText(g2d, "Level: " + myLevel, F24, LEVEL_Y);
-        drawCenteredText(g2d, "Lines: " + myLinesCleared, F32, LINES_CLEARED_Y);
+        drawCenteredText(g2d, "Lines: " + myLinesCleared, F24, LINES_CLEARED_Y);
 
         final int linesToNextLevel = LINES_PER_LEVEL - (myLinesCleared % LINES_PER_LEVEL);
         drawCenteredText(g2d, "Next Level: " + linesToNextLevel + " lines",
-                F32, LINES_TO_NEXT_Y);
+                F24, LINES_TO_NEXT_Y);
     }
 
     /**
