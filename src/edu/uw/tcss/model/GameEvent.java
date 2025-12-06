@@ -56,7 +56,9 @@ public sealed interface GameEvent permits
 
     /**
      * Returns the property name for this event type, used when registering property-specific
-     * listeners via {@link PropertyChangeEnabledGameControls#addPropertyChangeListener(String, java.beans.PropertyChangeListener)}.
+     * listeners via
+     * {@link PropertyChangeEnabledGameControls
+     * #addPropertyChangeListener(String, java.beans.PropertyChangeListener)}.
      *
      * <p>This method provides a self-describing property name for each event type, enabling
      * type-safe listener registration without hardcoded strings.</p>
@@ -93,7 +95,8 @@ public sealed interface GameEvent permits
      * </ul>
      *
      * @return the property name string for this event type
-     * @see PropertyChangeEnabledGameControls#addPropertyChangeListener(String, java.beans.PropertyChangeListener)
+     * @see PropertyChangeEnabledGameControls
+     * #addPropertyChangeListener(String, java.beans.PropertyChangeListener)
      */
     default String getPropertyName() {
         return this.getClass().getSimpleName();

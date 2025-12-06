@@ -1,8 +1,8 @@
 package view;
 
-import static style.Font.F18;
-import static style.Font.F16;
 import static style.Font.F24;
+import static style.Font.F32;
+import static style.Font.F34;
 
 import edu.uw.tcss.model.GameControls.GameState;
 import edu.uw.tcss.model.GameEvent;
@@ -211,24 +211,28 @@ public class ScoreComponent extends JPanel
 
         // Draw each line using helper
         drawCenteredText(g2d, "SCORE", F24, SCORE_LABEL_Y);
-        drawCenteredText(g2d, String.valueOf(myScore), F24 + 8, SCORE_VALUE_Y);
-        drawCenteredText(g2d, "Level: " + myLevel, F18 + 6, LEVEL_Y);
-        drawCenteredText(g2d, "Lines: " + myLinesCleared, F16 + 6, LINES_CLEARED_Y);
+        drawCenteredText(g2d, String.valueOf(myScore), F34, SCORE_VALUE_Y);
+        drawCenteredText(g2d, "Level: " + myLevel, F24, LEVEL_Y);
+        drawCenteredText(g2d, "Lines: " + myLinesCleared, F32, LINES_CLEARED_Y);
 
         final int linesToNextLevel = LINES_PER_LEVEL - (myLinesCleared % LINES_PER_LEVEL);
         drawCenteredText(g2d, "Next Level: " + linesToNextLevel + " lines",
-                F16 + 6, LINES_TO_NEXT_Y);
+                F32, LINES_TO_NEXT_Y);
     }
 
     /**
      * Helper method to draw centered white text at a given Y position.
      */
-    private void drawCenteredText(final Graphics2D g2d, final String text, final int fontSize, final int y) {
-        g2d.setFont(new Font(Font.SANS_SERIF, Font.BOLD, fontSize));
-        g2d.setColor(Color.WHITE);
-        final int textWidth = g2d.getFontMetrics().stringWidth(text);
+    private void drawCenteredText(
+            final Graphics2D theG2d,
+            final String theText,
+            final int theFontSize,
+            final int theY) {
+        theG2d.setFont(new Font(Font.SANS_SERIF, Font.BOLD, theFontSize));
+        theG2d.setColor(Color.WHITE);
+        final int textWidth = theG2d.getFontMetrics().stringWidth(theText);
         final int x = (getWidth() - textWidth) / 2;
-        g2d.drawString(text, x, y);
+        theG2d.drawString(theText, x, theY);
     }
 
     private void setupLayout() {
