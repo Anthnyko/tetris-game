@@ -65,7 +65,6 @@ public class TetrisGui extends JPanel
     private final PropertyChangeEnabledGameControls myGame;
 
 
-
     /**
      * Container Class that houses all the subcomponents of
      * the tetris game: The Tetris Board, The Score Display, The Next Piece Display.
@@ -150,16 +149,11 @@ public class TetrisGui extends JPanel
     public void propertyChange(final PropertyChangeEvent theEvent) {
         if (theEvent.getNewValue() instanceof final GameEvent.GameStateChanged event) {
             switch (event.newState()) {
-                case PAUSED -> {
-                    myTimer.stop();
-                    handlePause();
-                }
+                case PAUSED -> handlePause();
                 case OVER -> handleGameOver();
-                case RUNNING -> {
-                    AudioPlayer.playBackgroundMusic("/resources/background-music.wav");
-                    myTimer.start();
-                }
+                case RUNNING -> handleRun();
                 default -> { }
+
             }
         }
     }
@@ -168,10 +162,15 @@ public class TetrisGui extends JPanel
      * Handle Game over event.
      */
     private void handleGameOver() {
+//        myBGM.stopBGM();
+        AudioPlayer.stopBackgroundMusic();
+        AudioPlayer.playSound("/resources/game_over.wav");
+
         // show the game over dialog.
-        AudioPlayer.playSound("/resources/game-over.wav");
         JOptionPane.showMessageDialog(JOptionPane.getFrameForComponent(this),
                 "Game Over!");
+
+        // stop the timer
         myTimer.stop();
     }
 
@@ -179,10 +178,18 @@ public class TetrisGui extends JPanel
      * Handles Pause popup.
      */
     private void handlePause() {
+        AudioPlayer.stopBackgroundMusic();
+        myTimer.stop();
         JOptionPane.showMessageDialog(
                 JOptionPane.getFrameForComponent(this),
-                "PAUSED"
+                "PAUSED, click Ok then P-key to resume"
         );
+    }
+
+
+    private void handleRun() {
+        AudioPlayer.playBackgroundMusic("/resources/tetris_bgm1.wav");
+        myTimer.start();
     }
 
 

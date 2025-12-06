@@ -26,7 +26,7 @@ public final class AudioPlayer {
     /**
      * Tracks the current mute status of the audio player.
      */
-    private static boolean isMuted = false;
+    private static boolean isMuted;
 
     /**
      * A reference to the currently playing clip (for one-off sound effects).
@@ -38,11 +38,33 @@ public final class AudioPlayer {
      */
     private static Clip myBackgroundMusicClip;
 
+    /**
+     *  String Literal for error message.
+     */
+    private static final String ERR_BAD_FORMAT = "Unsupported audio file format: ";
+
+    /**
+     *  String Literal for error message.
+     */
+    private static final String ERR_404 = "Error reading audio file: ";
+
+    /**
+     * String Literal for error message.
+     */
+    private static final String ERR_AUDIO_LINE_NOT_AVAIL = "Audio line unavailable :";
+
+    /**
+     * String Literal for error message.
+     */
+    private static final String ERR_AUDIO_LINE_CANT_READ = "Audio line cant read :";
+
+    /**
+     * Private constructor.
+     * Simple one-off audio sounds are meant to be accessed statically.
+     */
     private AudioPlayer() {
         super();
     }
-
-    //--- Public Control Methods ---
 
     /**
      * Toggles the mute state on/off.
@@ -87,37 +109,35 @@ public final class AudioPlayer {
     public static void playBackgroundMusic(final String theResourcePath) {
         // Stop any existing music first
         stopBackgroundMusic();
+        if (!isMuted) {
 
-        if (isMuted) {
-            return;
-        }
+            try {
+                final InputStream is = AudioPlayer.class.getResourceAsStream(theResourcePath);
+                if (is != null) {
+                    final AudioInputStream ais =
+                            AudioSystem.getAudioInputStream(new BufferedInputStream(is));
 
-        try {
-            final InputStream is = AudioPlayer.class.getResourceAsStream(theResourcePath);
-            if (is != null) {
-                final AudioInputStream ais =
-                        AudioSystem.getAudioInputStream(new BufferedInputStream(is));
+                    final Clip clip = AudioSystem.getClip();
+                    clip.open(ais);
 
-                final Clip clip = AudioSystem.getClip();
-                clip.open(ais);
+                    // IMPORTANT: Set the clip to loop indefinitely
+                    clip.loop(Clip.LOOP_CONTINUOUSLY);
 
-                // IMPORTANT: Set the clip to loop indefinitely
-                clip.loop(Clip.LOOP_CONTINUOUSLY);
+                    myBackgroundMusicClip = clip; // Store reference
 
-                myBackgroundMusicClip = clip; // Store reference
+                } else {
+                    LOGGER.warning(ERR_404 + theResourcePath);
+                }
 
-            } else {
-                LOGGER.warning("Music file not found in resources: " + theResourcePath);
+            } catch (final UnsupportedAudioFileException e) {
+                LOGGER.severe(ERR_BAD_FORMAT + theResourcePath
+                        + SEPERATOR + e.getMessage());
+            } catch (final IOException e) {
+                LOGGER.severe(ERR_AUDIO_LINE_CANT_READ + theResourcePath
+                        + SEPERATOR + e.getMessage());
+            } catch (final LineUnavailableException e) {
+                LOGGER.severe(ERR_AUDIO_LINE_NOT_AVAIL  + e.getMessage());
             }
-
-        } catch (final UnsupportedAudioFileException e) {
-            LOGGER.severe("Unsupported audio file format: " + theResourcePath
-                    + SEPERATOR + e.getMessage());
-        } catch (final IOException e) {
-            LOGGER.severe("Error reading audio file: " + theResourcePath
-                    + SEPERATOR + e.getMessage());
-        } catch (final LineUnavailableException e) {
-            LOGGER.severe("Audio line unavailable: " + e.getMessage());
         }
     }
 
@@ -141,40 +161,39 @@ public final class AudioPlayer {
      * @param theResourcePath relative path from src to audio file
      */
     public static void playSound(final String theResourcePath) {
-        if (isMuted) {
-            // Do not attempt to play if muted.
-            return;
-        }
+        // Do not attempt to play if muted.
+        if (!isMuted) {
 
-        // Sound effects do not need to stop the previously active one-off clip,
-        // as they are typically short and can overlap. We only need to ensure the clip reference is updated.
+            // Sound effects do not need to stop the previously active one-off clip,
+            // as they are typically short and can overlap.
+            // We only need to ensure the clip reference is updated.
+            try {
+                // Load from classpath instead of file system
+                final InputStream is = AudioPlayer.class.getResourceAsStream(theResourcePath);
+                if (is != null) {
+                    final AudioInputStream ais =
+                            AudioSystem.getAudioInputStream(new BufferedInputStream(is));
 
-        try {
-            // Load from classpath instead of file system
-            final InputStream is = AudioPlayer.class.getResourceAsStream(theResourcePath);
-            if (is != null) {
-                final AudioInputStream ais =
-                        AudioSystem.getAudioInputStream(new BufferedInputStream(is));
+                    // Get a new clip, open it, and start it. We don't need to close it,
+                    // the JVM will garbage collect short-lived clips eventually.
+                    final Clip clip = AudioSystem.getClip();
+                    clip.open(ais);
+                    clip.start();
+                    activeClip = clip; // Store the reference (mainly for potential immediate mute)
 
-                // Get a new clip, open it, and start it. We don't need to close it,
-                // the JVM will garbage collect short-lived clips eventually.
-                final Clip clip = AudioSystem.getClip();
-                clip.open(ais);
-                clip.start();
-                activeClip = clip; // Store the reference (mainly for potential immediate mute)
+                } else {
+                    LOGGER.warning(ERR_404 + theResourcePath);
+                }
 
-            } else {
-                LOGGER.warning("Sound file not found in resources: " + theResourcePath);
+            } catch (final UnsupportedAudioFileException e) {
+                LOGGER.severe(ERR_BAD_FORMAT + theResourcePath
+                        + SEPERATOR + e.getMessage());
+            } catch (final IOException e) {
+                LOGGER.severe(ERR_AUDIO_LINE_CANT_READ + theResourcePath
+                        + SEPERATOR + e.getMessage());
+            } catch (final LineUnavailableException e) {
+                LOGGER.severe(ERR_AUDIO_LINE_NOT_AVAIL + e.getMessage());
             }
-
-        } catch (final UnsupportedAudioFileException e) {
-            LOGGER.severe("Unsupported audio file format: " + theResourcePath
-                    + SEPERATOR + e.getMessage());
-        } catch (final IOException e) {
-            LOGGER.severe("Error reading audio file: " + theResourcePath
-                    + SEPERATOR + e.getMessage());
-        } catch (final LineUnavailableException e) {
-            LOGGER.severe("Audio line unavailable: " + e.getMessage());
         }
     }
 

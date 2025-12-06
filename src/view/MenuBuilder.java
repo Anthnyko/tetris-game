@@ -104,12 +104,18 @@ public final class MenuBuilder {
         aboutItem.addActionListener(e ->
             JOptionPane.showMessageDialog(theFrame,
                     """
-                            Group Members:
-                            - Anthony
-                            - Chris
-                            - Luke
-                            - Marc
-                            UW Tacoma Tetris Project"""));
+                            UW Tacoma Tetris Project - Group 4
+                            Group Members: Anthony, Chris, Luke, Marc-Ian
+                            
+                            -- Controls --
+                            Left - Left arrow
+                            Right - Right arrow
+                            Down - Down arrow
+                            Up/X - Rotate piece clockwise
+                            Z - Rotate piece counterclockwise
+                            Space - Drop piece
+                            P - Pause game
+                            """));
         return aboutItem;
     }
 
@@ -163,5 +169,6 @@ public final class MenuBuilder {
         final int timerDelay = 1000;
         theTimer.setDelay(timerDelay); // reset to initial speed
         theTimer.start();
+
     }
 }
