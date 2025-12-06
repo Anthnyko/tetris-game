@@ -84,3 +84,8 @@ creating an increasingly challenging experience.
 
 ## 💬 Sprint 3 Comments:
 - WARNING: music is a little loud.
+- Required Features:
+  - FE: Music/Sound
+  - BE: Panic Mode
+- Extra Features:
+  - Nothing besides adding color and gradients.
