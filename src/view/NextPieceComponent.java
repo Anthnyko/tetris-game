@@ -12,6 +12,7 @@ import java.awt.RenderingHints;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import javax.swing.JPanel;
+import style.TetrisColors;
 import style.TetrisSizes;
 import util.Util;
 
@@ -28,7 +29,7 @@ public class NextPieceComponent extends JPanel
      */
     private final Dimension myDimension = TetrisSizes.NEXT_PIECE_DISP_SIZE;
 
-    /** The piece to display. */
+    /** The piece to display in the Next Piece window. */
     private GameControls.IndividualPiece myPiece;
 
     /**
@@ -61,6 +62,12 @@ public class NextPieceComponent extends JPanel
                     myPiece = e.piece();
                     repaint();
                 }
+
+                case final GameEvent.GameStateChanged e -> {
+                    if (e.newState().equals(GameControls.GameState.OVER)) {
+                        myPiece = null;
+                    }
+                }
                 default -> { }
 
             }
@@ -74,10 +81,9 @@ public class NextPieceComponent extends JPanel
 
         g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
                 RenderingHints.VALUE_ANTIALIAS_ON);
-
+        TetrisColors.paintBackground(g2d, getWidth(), getHeight());
         Util.drawCenteredPiece(g2d, myPiece, getWidth(), getHeight());
     }
-
 
     /**
      * Set up this components' layout.
@@ -86,7 +92,7 @@ public class NextPieceComponent extends JPanel
         setOpaque(true);
         setPreferredSize(myDimension);
         setBackground(Color.BLUE);
-
+        setBorder(javax.swing.BorderFactory.createLineBorder(Color.BLACK, 2, true));
     }
 
 }

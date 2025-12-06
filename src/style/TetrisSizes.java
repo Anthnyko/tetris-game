@@ -20,7 +20,7 @@ public final class TetrisSizes {
     public static final Dimension BOARD_SIZE = new Dimension(400, 800);
 
     /**
-     * Number of rows in the Tetris Board
+     * Number of rows in the Tetris Board.
      */
     public static final int NUM_ROWS = 20;
 
@@ -35,14 +35,9 @@ public final class TetrisSizes {
     public static final Dimension SIDE_PANEL_SIZE = new Dimension(300, 800);
 
     /**
-     * Padding inside the side panel.
-     */
-    public static final int SIDE_PANEL_PADDING = 20;
-
-    /**
      * Size of the score display panel (bottom right).
      */
-    public static final Dimension SCORE_DISP_SIZE = new Dimension(300, 500);
+    public static final Dimension SCORE_DISP_SIZE = new Dimension(300, 300);
 
     /**
      * Size of the next piece display panel (top right).
@@ -50,14 +45,44 @@ public final class TetrisSizes {
     public static final Dimension NEXT_PIECE_DISP_SIZE = new Dimension(300, 300);
 
     /**
-     * Tetris Board Units
+     * Size of instructions display panel.
      */
+    public static final Dimension INSTRUCTIONS_DISP_SIZE = new Dimension(300, 200);
+    /**
+     * Padding 10px.
+     */
+    public static final int P10 = 10;
+
+    /**
+     * Padding 5px.
+     */
+    public static final int P5 = 5;
+
+    // Display constants
+
+
+    /** X position for text. */
+    public static final int TEXT_X = 10;
+
+    /** Y position for score label. */
+    public static final int SCORE_LABEL_Y = 30;
+
+    /** Y position for score value. */
+    public static final int SCORE_VALUE_Y = 60;
+
+    /** Y position for level. */
+    public static final int LEVEL_Y = 90;
+
+    /** Y position for lines. */
+    public static final int LINES_Y = 115;
+
+    /** Border thickness. */
+    public static final int BORDER_WIDTH = 2;
 
     // Private constructor to prevent instantiation
     private TetrisSizes() {
         super();
         throw new AssertionError("Cannot instantiate TetrisStyles");
     }
-
 
 }

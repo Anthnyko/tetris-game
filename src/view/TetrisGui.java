@@ -2,8 +2,9 @@ package view;
 
 //Global Game Constants
 //import static view.GlobalConst.LOGGER;
-import static view.GlobalConst.LOGGER;
-
+import static style.TetrisSizes.P10;
+import static style.TetrisSizes.P5;
+//import static view.GlobalConst.LOGGER;
 
 import edu.uw.tcss.model.GameEvent;
 import edu.uw.tcss.model.PropertyChangeEnabledGameControls;
@@ -17,8 +18,11 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.io.Serial;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.Timer;
+import javax.swing.border.EmptyBorder;
+import util.AudioPlayer;
 
 /**
  * Graphical user interface for the tetris game. Holds and manages
@@ -61,7 +65,6 @@ public class TetrisGui extends JPanel
     private final PropertyChangeEnabledGameControls myGame;
 
 
-
     /**
      * Container Class that houses all the subcomponents of
      * the tetris game: The Tetris Board, The Score Display, The Next Piece Display.
@@ -73,7 +76,7 @@ public class TetrisGui extends JPanel
         super(new BorderLayout());
         myGame = theGameControls;
         myBoardComponent = new TetrisBoardComponent();
-        mySidePanel = new  SidePanelComponent(theGameControls);
+        mySidePanel = new  SidePanelComponent(theGameControls, theTimer);
         myTimer = theTimer;
         setupLayout();
         addListeners();
@@ -88,7 +91,7 @@ public class TetrisGui extends JPanel
      *      the same place. This is where we should instantiate our Model and add it to the
      *      controller and view.
      */
-    public static void startGame() {
+    public static void launchGui() {
         final JFrame frame = new JFrame("Group 4 Tetris Game");
 
         final PropertyChangeEnabledGameControls game = new TetrisGame();
@@ -102,8 +105,6 @@ public class TetrisGui extends JPanel
 
         // attach the menu
         frame.setJMenuBar(MenuBuilder.createMenuBar(frame, game, timer));
-
-        game.newGame();
 
         final TetrisGui tetrisGui = new TetrisGui(game, timer);
 
@@ -122,10 +123,8 @@ public class TetrisGui extends JPanel
         timer.start();
     }
 
-
     /**
      * Add Listeners to subcomponents here.
-     * Allow printEventChanges to subscribe to event changes.
      */
     private void addListeners() {
         myGame.addPropertyChangeListener(myBoardComponent);
@@ -137,7 +136,12 @@ public class TetrisGui extends JPanel
      * Set up the layout for this component.
      */
     private void setupLayout() {
-        add(myBoardComponent, BorderLayout.WEST);
+        // wrapper to add padding to the game board.
+        final JPanel gameBoardWrapper = new JPanel(new BorderLayout());
+        gameBoardWrapper.setBorder(new EmptyBorder(P10, P10, P10, P5));
+        gameBoardWrapper.add(myBoardComponent, BorderLayout.CENTER);
+
+        add(gameBoardWrapper, BorderLayout.WEST);
         add(mySidePanel, BorderLayout.EAST);
     }
 
@@ -145,14 +149,47 @@ public class TetrisGui extends JPanel
     public void propertyChange(final PropertyChangeEvent theEvent) {
         if (theEvent.getNewValue() instanceof final GameEvent.GameStateChanged event) {
             switch (event.newState()) {
-                case NEW -> LOGGER.info("State: New");
-                case PAUSED -> myTimer.stop();
-                case OVER -> LOGGER.info("State: Over");
-                case RUNNING -> LOGGER.info("State: Running");
+                case PAUSED -> handlePause();
+                case OVER -> handleGameOver();
+                case RUNNING -> handleRun();
                 default -> { }
 
             }
         }
+    }
+
+    /**
+     * Handle Game over event.
+     */
+    private void handleGameOver() {
+//        myBGM.stopBGM();
+        AudioPlayer.stopBackgroundMusic();
+        AudioPlayer.playSound("/resources/game_over.wav");
+
+        // show the game over dialog.
+        JOptionPane.showMessageDialog(JOptionPane.getFrameForComponent(this),
+                "Game Over!");
+
+        // stop the timer
+        myTimer.stop();
+    }
+
+    /**
+     * Handles Pause popup.
+     */
+    private void handlePause() {
+        AudioPlayer.stopBackgroundMusic();
+        myTimer.stop();
+        JOptionPane.showMessageDialog(
+                JOptionPane.getFrameForComponent(this),
+                "PAUSED, click Ok then P-key to resume"
+        );
+    }
+
+
+    private void handleRun() {
+        AudioPlayer.playBackgroundMusic("/resources/tetris_bgm1.wav");
+        myTimer.start();
     }
 
 
@@ -168,8 +205,12 @@ public class TetrisGui extends JPanel
                 case KeyEvent.VK_DOWN -> myGame.down();
                 case KeyEvent.VK_UP, KeyEvent.VK_X -> myGame.rotateCW();  // Multiple keys!
                 case KeyEvent.VK_Z -> myGame.rotateCCW();
-                case KeyEvent.VK_SPACE -> myGame.drop();
+                case KeyEvent.VK_SPACE -> {
+                    AudioPlayer.playSound("/resources/fah.wav");
+                    myGame.drop();
+                }
                 case KeyEvent.VK_P -> myGame.togglePause();
+                case KeyEvent.VK_M ->  AudioPlayer.toggleMute();
                 default -> { }
             }
         }

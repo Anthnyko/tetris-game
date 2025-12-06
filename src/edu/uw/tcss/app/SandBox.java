@@ -17,7 +17,7 @@ public final class SandBox {
 
     static void main(final String[] theArgs) {
 
-        EventQueue.invokeLater(TetrisGui::startGame);
+        EventQueue.invokeLater(TetrisGui::launchGui);
 
     }
 
