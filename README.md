@@ -23,7 +23,7 @@ Included:
 - Unit test folder
 - `.gitignore` and `README.md`
 
-**Meeting Agenda:** https://docs.google.com/document/d/1Ztudej_HhRHkfsgdBnpFvFnIvo1dX_5yswO_psX-F2E/edit?usp=sharing
+**Meeting Agenda:** [https://docs.google.com/document/d/1Ztudej_HhRHkfsgdBnpFvFnIvo1dX_5yswO_psX-F2E/edit?usp=sharing](https://docs.google.com/document/d/1ivlyBQgnArUzukXP_PWhs2-i5x-xLCSvsqhdR6JqN3c/edit?tab=t.0)
 
 ---
 
