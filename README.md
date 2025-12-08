@@ -80,7 +80,17 @@ starts at 800ms per drop at level 1 and eventually reaches 17ms at level 30 and 
 creating an increasingly challenging experience.
 
 ### Marc:
-[Fill in]
+Marc worked with Chris to implement his own version `AudioPlayer` and integrated a function 
+to pause the background track while the game is paused and ensured that the audio should be 
+muted when the mute button was pressed. He also implemented certain event methods to the
+`TetrisGui` class that corresponded to the RUN and PAUSE state of the game. Marc also mainly
+assisted his teammates through the in-person meeting where he provided feedback and solutions
+to possible errors the project had. He also worked on a few of the sound files and made some 
+of them from scratch.
+
+Most of Marc's work isn't currently implemented into the project, however he has stated that
+he has experimented with adding a high score functionality by making a .txt file that includes
+saved information about the score. He couldn't finish them in time, so it was scrapped. 
 
 ## 💬 Sprint 3 Comments:
 - WARNING: music is a little loud.
