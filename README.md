@@ -92,10 +92,28 @@ Most of Marc's work isn't currently implemented into the project, however he has
 he has experimented with adding a high score functionality by making a .txt file that includes
 saved information about the score. He couldn't finish them in time, so it was scrapped. 
 
-## 💬 Sprint 3 Comments:
-- WARNING: music is a little loud.
-- Required Features:
-  - FE: Music/Sound
-  - BE: Panic Mode
-- Extra Features:
-  - Nothing besides adding color and gradients.
+## 💬 Sprint 3 Comments
+
+- **WARNING:** Background music may be a little loud on some systems; adjust system volume as needed.
+
+### Required Features Implemented:
+
+- **FE: Music / Sound**
+  - Background music loops continuously during gameplay.
+  - Sound effects triggered for key events:
+    - Hard drop
+    - Frozen blocks
+    - Lines cleared (different SFX for 1, 2, or 3+ rows)
+  - Mute toggle (press **M**) stops all music and sound effects immediately.
+
+### Extra Features Implemented:
+
+- **BE: Panic Mode**
+  - The game dynamically enters **WORRY** or **PANIC** states based on frozen block height.
+  - **Visual Effects:**
+    - The board displays an animated, pulsating inset border gradient:
+      - **WORRY** state: yellow gradient overlay.
+      - **PANIC** state: red gradient overlay.
+    - Gradient pulses smoothly using an ease-in-out cubic animation for immersive tension.
+  - Background music continues looping unless muted.
+
